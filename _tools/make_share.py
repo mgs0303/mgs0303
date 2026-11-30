@@ -103,10 +103,18 @@ def make_page(slug, title, out):
 """)
 
 if __name__ == "__main__":
+    # Sans option : tout refaire.
+    # --auto [fiche ...] : ne refaire que les jeux sans page de partage + les fiches données (utilisé par GitHub Actions).
+    import sys
+    args = sys.argv[1:]
+    auto = "--auto" in args
+    only = {os.path.splitext(os.path.basename(a))[0] for a in args if not a.startswith("--")}
     os.makedirs("assets/share", exist_ok=True)
     n = 0
     for f in sorted(glob.glob("_games/*.md")):
         slug = os.path.splitext(os.path.basename(f))[0]
+        if auto and slug not in only and os.path.exists(f"jeu/{slug}/index.html") and os.path.exists(f"assets/share/{slug}.jpg"):
+            continue
         title, banner, cover = front(f)
         if not title:
             continue

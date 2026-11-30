@@ -1,0 +1,42 @@
+# Crée tout seul la page de partage (aperçu Twitter / Discord) de chaque jeu ajouté ou modifié dans Pages.
+name: Pages de partage
+on:
+  push:
+    branches: [main]
+    paths: ['_games/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: partage
+  cancel-in-progress: false
+jobs:
+  partage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Outils
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter python3-pil
+      - name: Fiches modifiées
+        id: ch
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            echo "list=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '_games/*.md' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          else
+            echo "list=" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Générer
+        run: python3 _tools/make_share.py --auto ${{ steps.ch.outputs.list }}
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/share jeu
+          if git diff --cached --quiet; then echo "rien à faire"; exit 0; fi
+          git commit -m "Pages de partage mises à jour (automatique)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 5; done
