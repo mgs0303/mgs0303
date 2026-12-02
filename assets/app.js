@@ -278,7 +278,7 @@
       return `<a class="lr-card${i ? ' lr-extra' : ''}" href="#/jeu/${encodeURIComponent(g.slug)}">
         <div class="lr-art">${art ? img(art, '', g.title) : `<div class="ph">${esc(g.title)}</div>`}</div>
         <div class="lr-body">
-          <div class="lr-top"><span class="lr-title">${esc(g.title)}</span><span class="lr-score">${esc(noteText(g))}<small>/10</small></span></div>
+          <div class="lr-top"><span class="lr-title">${esc(g.title)}</span><span class="lr-score${hasNote(g) ? '' : ' na'}">${esc(noteText(g))}<small>/10</small></span></div>
           <div class="lr-meta">${[g.status !== 'Complété' ? g.status : '', g.end_date ? fmtDate(g.end_date) : '', ...tags].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
           <p class="lr-ex">${esc(ex)}</p>
           <span class="lr-more">Lire l’avis ›</span>
