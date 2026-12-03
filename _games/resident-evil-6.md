@@ -1,6 +1,6 @@
 ---
 title: Resident Evil 6
-status: Partie en cours
+status: Pause
 progress: 20
 start_date: 2026-10-20
 no_start_date: false
