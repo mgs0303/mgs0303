@@ -353,7 +353,7 @@
     }
     if (envies.length) html += phoneHome ? carSec('Mes envies', envies, 'none', envies.length) : section('Mes envies', envies, false, false, false, true);
 
-    const tabs = ['En attente de sortie', 'Accès Anticipé', 'Demo', 'Relancé', 'Endless', 'Pause', 'Dropped'];
+    const tabs = ['En attente de sortie', 'Accès Anticipé', 'Demo', 'Relancé', 'Pause'];
     if (of('Pas lancé').length) tabs.unshift('Pas lancé');
     if (homeStatus !== 'Tous' && !tabs.includes(homeStatus)) homeStatus = 'Tous';
     const shown = (homeStatus === 'Tous' ? tabs : [homeStatus]).filter((st) => of(st).length);
