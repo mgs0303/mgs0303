@@ -2344,3 +2344,33 @@ body.avispage #mp:hover,body.avispage #mp:focus-visible{opacity:1!important}
 html body .top nav a[data-nav="2027"]:not(.on):not(#_){position:relative;font-weight:800!important;color:transparent!important;-webkit-text-fill-color:transparent;background-image:linear-gradient(100deg,#7bbac9 0,#ffffff 22%,#c9a6ff 50%,#ffffff 78%,#7bbac9 100%)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;border-radius:999px;animation:lll-shine 2.8s linear infinite,lll-halo 2.2s ease-in-out infinite}
 html body .top nav a[data-nav="2027"]:not(.on):not(#_)::after{content:"✦";position:absolute;top:-5px;right:-3px;font-size:.78rem;line-height:1;color:#fff;-webkit-text-fill-color:#fff;animation:lll-twinkle 1.6s ease-in-out infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){html body .top nav a[data-nav="2027"]:not(.on):not(#_),html body .top nav a[data-nav="2027"]:not(.on):not(#_)::after{animation:none!important}}
+
+/* v319 : Objectifs 2027 refait en cartes jaquette (comme la page Séries) */
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 16px;align-items:start}
+.obj-item{display:flex;flex-direction:column;gap:8px;min-width:0}
+html body .obj-card:not(#_){width:100%;display:block}
+.obj-card .obj-rank{position:absolute;top:10px;left:10px;z-index:3;min-width:30px;height:30px;padding:0 9px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:99px;font-size:.95rem;font-weight:800;color:#fff;background:rgba(10,22,40,.72);border:1px solid rgba(160,195,255,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;width:auto}
+.obj-card .obj-ok{position:absolute;top:10px;right:10px;z-index:3;margin:0;padding:3px 9px;border-radius:99px;font-size:.72rem;font-weight:800;background:rgba(40,120,70,.85);border:1px solid rgba(150,230,180,.8);color:#eafff2}
+.obj-card .pc-body{z-index:3}
+.obj-card .obj-bar{display:block;margin-top:6px;height:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.obj-card .obj-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7bbac9,#b9ccff)}
+.obj-card.noart{background:linear-gradient(160deg,#27406e,#14213b)!important}
+.obj-item.fait .obj-card .pc-img{filter:saturate(.7) brightness(.85)}
+.obj-item .obj-comment{margin:0;font-size:.86rem;font-style:italic;line-height:1.35;color:var(--text);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:720px){
+  .obj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .obj-card .obj-rank{top:8px;left:8px;min-width:26px;height:26px;font-size:.85rem}
+  .obj-card .obj-ok{top:8px;right:8px;font-size:.66rem;padding:2px 7px}
+}
+
+/* v319b : téléphone, Objectifs 2027 : le nom et la progression restent visibles sur les cartes */
+@media (max-width:720px){
+  html body .obj-panel .obj-card .pc-body:not(#_){display:block!important;position:absolute!important;inset:auto 0 0 0!important;padding:0 10px 9px!important}
+  html body .obj-panel .obj-card .pc-name:not(#_){font-size:.92rem!important;line-height:1.2!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important;white-space:normal!important}
+  html body .obj-panel .obj-card .pc-meta:not(#_){font-size:.74rem!important;display:block!important}
+  html body .obj-panel .obj-card::after:not(#_){content:""}
+  html body .obj-panel .obj-card:not(#_)::after{background:linear-gradient(to top,rgba(8,16,32,.92) 0,rgba(8,16,32,.6) 30%,transparent 62%)!important}
+}
+@media (max-width:720px){
+  html body .obj-panel .obj-card .pc-body:not(#_){background:linear-gradient(to top,rgba(8,16,32,.95) 0,rgba(8,16,32,.78) 55%,transparent 100%)!important;padding-top:46px!important}
+}

@@ -869,28 +869,32 @@
     }).filter((r) => r.ref);
     const total = lic.length + jeux.length;
     const fait = lic.filter((l) => l.all).length + jeux.filter((r) => isDone(r.g)).length;
-    const licHtml = lic.map((l, i) => `<div class="toprow obj-lic${l.all ? ' fait' : ''}">
-        <span class="obj-rank">${i + 1}</span>
-        <div class="obj-body">${l.image ? `<div class="obj-banner">${img(l.image, '', l.name)}</div>` : ''}<div class="obj-name">${esc(l.name)}${l.all ? ' <span class="obj-ok">✓ Fait</span>' : ''}</div>
-        <div class="obj-meta">${l.members.length ? `${l.done} / ${l.members.length} jeu${l.members.length > 1 ? 'x' : ''} complété${l.done > 1 ? 's' : ''}` : 'Aucun jeu de cette licence dans le site pour l’instant'}</div>
-        ${l.members.length ? `<div class="obj-bar"><i style="width:${Math.round((l.done / l.members.length) * 100)}%"></i></div>` : ''}
-        ${l.comment ? `<p class="obj-comment">${esc(l.comment)}</p>` : ''}
-        ${l.members.length ? `<div class="obj-minis">${l.members.slice(0, 8).map((g) => miniPoster(g)).join('')}</div>` : ''}</div></div>`).join('');
+    const badges = (i, ok) => `<span class="obj-rank">${i + 1}</span>${ok ? '<span class="obj-ok">✓ Fait</span>' : ''}`;
+    const note = (c) => (c ? `<p class="obj-comment">${esc(c)}</p>` : '');
+    const licHtml = lic.map((l, i) => {
+      const cg = l.members.find((g) => g.cover) || l.members.find((g) => g.banner);
+      const art = l.image || (cg && (cg.cover || cg.banner));
+      const pct = l.members.length ? Math.round((l.done / l.members.length) * 100) : 0;
+      const tag = window.innerWidth > 720 ? `a class="pcard portrait obj-card${art ? '' : ' noart'}" href="#/series" data-oseries="${esc(l.name)}"` : `div class="pcard portrait obj-card${art ? '' : ' noart'}"`; // pas de page Séries sur téléphone
+      return `<div class="obj-item${l.all ? ' fait' : ''}"><${tag}>
+        ${art ? img(art, 'pc-img', l.name) : ''}${badges(i, l.all)}
+        <span class="pc-body"><span class="pc-name">${esc(l.name)}</span>
+        <span class="pc-meta">${l.members.length ? `${l.done} / ${l.members.length} complété${l.done > 1 ? 's' : ''}` : 'Aucun jeu dans le site'}</span>
+        ${l.members.length ? `<span class="obj-bar"><i style="width:${pct}%"></i></span>` : ''}</span></${tag.split(' ')[0]}>${note(l.comment)}</div>`;
+    }).join('');
     const jeuHtml = jeux.map((r, i) => {
       const g = r.g, art = r.image || (g && (g.cover || g.banner)), ok = isDone(g);
-      const inner = `<span class="obj-rank">${i + 1}</span>
-        <span class="obj-art">${art ? img(art, '', g.title) : ''}</span>
-        <span class="obj-body"><span class="obj-name">${esc(g ? g.title : r.ref)}${ok ? ' <span class="obj-ok">✓ Fait</span>' : ''}</span>
-        <span class="obj-meta">${g ? esc([g.status, toList(g.platform).join(', ')].filter(Boolean).join(' · ')) : 'Pas encore dans le site'}</span>
-        ${r.comment ? `<span class="obj-comment">${esc(r.comment)}</span>` : ''}</span>`;
-      return g ? `<a class="toprow obj-game${ok ? ' fait' : ''}" href="#/jeu/${encodeURIComponent(g.slug)}">${inner}</a>` : `<div class="toprow obj-game">${inner}</div>`;
+      const inner = `${art ? img(art, 'pc-img', g ? g.title : r.ref) : ''}${badges(i, ok)}
+        <span class="pc-body"><span class="pc-name">${esc(g ? g.title : r.ref)}</span>
+        <span class="pc-meta">${g ? esc([g.status, toList(g.platform).join(', ')].filter(Boolean).join(' · ')) : 'Pas encore dans le site'}</span></span>`;
+      return `<div class="obj-item${ok ? ' fait' : ''}">${g ? `<a class="pcard portrait obj-card${art ? '' : ' noart'}" href="#/jeu/${encodeURIComponent(g.slug)}">${inner}</a>` : `<div class="pcard portrait obj-card${art ? '' : ' noart'}">${inner}</div>`}${note(r.comment)}</div>`;
     }).join('');
     app.innerHTML = `<section class="avis-panel obj-panel"><div class="sec-head"><h2>Objectifs 2027</h2>${total ? `<span class="count">${fait} / ${total}</span>` : ''}</div>
       <p class="sub">Les licences et les jeux que je veux absolument faire en 2027 ✦</p>
       ${total ? `<div class="obj-total"><i style="width:${Math.round((fait / total) * 100)}%"></i></div>` : ''}
       ${total ? '' : '<p class="empty">Les objectifs 2027 arrivent bientôt.</p>'}
-      ${lic.length ? `<h3 class="obj-h">Licences à faire en priorité</h3><div class="obj-lics">${licHtml}</div>` : ''}
-      ${jeux.length ? `<h3 class="obj-h">Jeux à faire absolument</h3><div class="obj-games">${jeuHtml}</div>` : ''}</section>`;
+      ${lic.length ? `<h3 class="obj-h">Licences à faire en priorité</h3><div class="obj-grid">${licHtml}</div>` : ''}
+      ${jeux.length ? `<h3 class="obj-h">Jeux à faire absolument</h3><div class="obj-grid">${jeuHtml}</div>` : ''}</section>`;
   }
 
   /* ---------- statistiques ---------- */
@@ -1122,6 +1126,8 @@
       });
       return;
     }
+    const osr = e.target.closest('[data-oseries]');
+    if (osr) openSeriesName = osr.dataset.oseries;
     const ft = e.target.closest('[data-fold]');
     if (ft) { const box = ft.closest('.fold,.dd'); const on = box.classList.toggle('open'); ft.setAttribute('aria-expanded', on); return; }
     const more = e.target.closest('[data-avis-more]');
