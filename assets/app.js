@@ -341,8 +341,17 @@
     html += section('Jeux du moment', of('Partie en cours').sort(byStartDesc), true, false, true);
     html += lastReview();
     const doneAll = of('Complété').sort(byEndDesc);
-    if (doneAll.length) html += `<section class="wish"><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div><div class="pgrid">${doneAll.slice(0, 6).map((g) => pcard(g, 'note')).join('')}</div></section>`;
-    html += section('Mes envies', of('Priorité backlog').sort((a, b) => a.title.localeCompare(b.title)), false, false, false, true);
+    const envies = of('Priorité backlog').sort((a, b) => a.title.localeCompare(b.title));
+    // téléphone : ces deux blocs sont des carrousels (comme « Jeux du moment ») ; PC : grilles inchangées
+    const carSec = (title, list, mode, countN, more) => `<section><div class="sec-head"><h2>${esc(title)}</h2><span class="count">${countN}</span>${more || ''}</div>
+      ${list.length > 1 ? '<div class="car-wrap" data-start="1">' : ''}<div class="grid carousel">${list.map((g) => pcard(g, mode)).join('')}</div>${list.length > 1 ? '<button type="button" class="car-btn prev" data-car="-1" aria-label="Précédent">‹</button><button type="button" class="car-btn next" data-car="1" aria-label="Suivant">›</button></div>' : ''}${list.length > 1 ? `<div class="dots" aria-hidden="true">${list.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>` : ''}</section>`;
+    const phoneHome = window.innerWidth <= 720;
+    if (doneAll.length) {
+      html += phoneHome
+        ? carSec('Derniers complétés', doneAll.slice(0, 6), 'note', doneAll.length, '<a class="see-all" href="#/avis" data-allavis>Voir tout ›</a>')
+        : `<section class="wish"><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div><div class="pgrid">${doneAll.slice(0, 6).map((g) => pcard(g, 'note')).join('')}</div></section>`;
+    }
+    if (envies.length) html += phoneHome ? carSec('Mes envies', envies, 'none', envies.length) : section('Mes envies', envies, false, false, false, true);
 
     const tabs = ['En attente de sortie', 'Accès Anticipé', 'Demo', 'Relancé', 'Endless', 'Pause', 'Dropped'];
     if (of('Pas lancé').length) tabs.unshift('Pas lancé');
