@@ -2251,3 +2251,31 @@ body.avispage #mp:hover,body.avispage #mp:focus-visible{opacity:1!important}
 @media (max-width:720px){
   html body:has(#modal:not([hidden])) .top .burger{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 }
+
+/* v309 : téléphone, fenêtre d'un jeu ouverte = la page derrière ne défile plus */
+@media (max-width:720px){
+  html.modal-lock,html.modal-lock body{overflow:hidden!important;overscroll-behavior:none!important}
+  html.modal-lock .modal{touch-action:none!important;overscroll-behavior:contain}
+  html.modal-lock .modal .sheet{touch-action:pan-y!important;overscroll-behavior:contain}
+}
+
+/* v310 : téléphone, filtres de la page Jeux : « Tous » réduit, « Avec avis » sur la même ligne */
+@media (max-width:720px){
+  .avis-bar{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .avis-bar .sec-head h2{grid-column:1/5!important;order:1!important}
+  .avis-bar .sec-head .count{grid-column:5/7!important;order:2!important}
+  .avis-bar .sec-head .fold{grid-column:1/3!important;order:3!important}
+  .avis-bar .avis-row>.chip.avis-only{grid-column:3/7!important;order:4!important;justify-self:start!important}
+  .avis-bar .sec-head>.dd.right:not(.sizesel){grid-column:1/4!important;order:5!important}
+  html body .avis-bar .avis-row>.dd.yearsel:not(.note):not(#_){grid-column:4/7!important;order:6!important}
+  html body .avis-bar .avis-row>.dd:not(.note):not(.yearsel):not(#_){grid-column:1/4!important;order:7!important}
+  .avis-bar .avis-years{order:8!important}
+  .avis-bar .avis-row>.note{order:9!important}
+}
+
+/* v310 : téléphone, visionneuse d'images : pas de bouton menu, flèches sans cercle */
+@media (max-width:720px){
+  html body:has(#lightbox:not([hidden])) .top .burger{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  html body .lightbox button.lb-prev:not(#_),html body .lightbox button.lb-next:not(#_){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:52px!important;height:72px!important;color:#fff!important;filter:drop-shadow(0 1px 5px rgba(0,0,0,.85))}
+  html body .lightbox button.lb-prev svg,html body .lightbox button.lb-next svg{width:34px!important;height:34px!important}
+}

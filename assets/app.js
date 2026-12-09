@@ -949,10 +949,11 @@
       </div></div>`;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('modal-lock'); // téléphone : la page derrière ne défile plus
     markTrunc(modal);
     modal.querySelector('.close').focus();
   }
-  function closeModal() { modal.hidden = true; modal.innerHTML = ''; document.body.style.overflow = ''; }
+  function closeModal() { modal.hidden = true; modal.innerHTML = ''; document.body.style.overflow = ''; document.documentElement.classList.remove('modal-lock'); }
 
   /* ---------- visionneuse d'images ---------- */
   const lb = document.getElementById('lightbox');
