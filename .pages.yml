@@ -235,6 +235,48 @@ content:
             type: text
 
 
+  - name: objectifs
+    label: Objectifs 2027
+    type: collection
+    path: _objectifs
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [annee]
+      primary: annee
+      sort: [annee]
+    fields:
+      - name: annee
+        label: "Année (laisse 2027)"
+        type: string
+        required: true
+      - name: licences
+        label: "Licences à faire absolument (la première = la plus prioritaire, glisse pour réordonner)"
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: "Nom de la licence (écris-le EXACTEMENT comme dans « Série / Licence » de tes jeux)"
+            type: string
+          - name: comment
+            label: Pourquoi (optionnel)
+            type: text
+      - name: jeux
+        label: "Jeux à faire absolument (le premier = le plus prioritaire, glisse pour réordonner)"
+        type: object
+        list: true
+        fields:
+          - name: game
+            label: "Jeu (il doit déjà exister dans Jeux : crée-le en « Pas lancé » sinon)"
+            type: reference
+            options:
+              collection: games
+              value: "{primary}"
+              label: "{primary}"
+          - name: comment
+            label: Pourquoi (optionnel)
+            type: text
+
   - name: profile
     label: Profil (bannière et photo)
     type: file

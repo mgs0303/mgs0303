@@ -2299,3 +2299,29 @@ body.avispage #mp:hover,body.avispage #mp:focus-visible{opacity:1!important}
 @media (max-width:720px){
   html body #app>.grid.small>.pcard:not(.portrait):not(#_){aspect-ratio:2/3!important;min-height:0!important;height:auto!important}
 }
+
+/* v316 : page Objectifs 2027 */
+.obj-panel .sub{margin:2px 0 14px;color:var(--muted)}
+.obj-total{height:8px;border-radius:99px;background:rgba(120,165,255,.18);overflow:hidden;margin:0 0 6px}
+.obj-total i,.obj-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7bbac9,#9db8ff)}
+.obj-h{margin:22px 0 10px;font-size:1.05rem;font-weight:800;color:#fff;letter-spacing:.01em}
+.obj-lics,.obj-games{display:flex;flex-direction:column;gap:10px}
+.obj-panel .toprow{align-items:flex-start;text-decoration:none;color:var(--text)}
+.obj-panel .obj-game{align-items:center}
+.obj-rank{width:30px;text-align:center;font-weight:800;font-size:1.5rem;color:rgba(255,255,255,.7);flex:none}
+.obj-art{width:56px;height:80px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.08);flex:none}
+.obj-art img{width:100%;height:100%;object-fit:cover;display:block}
+.obj-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.obj-name{font-weight:800;font-size:1.05rem;color:#fff;overflow-wrap:anywhere}
+.obj-meta{font-size:.85rem;color:rgba(255,255,255,.78)}
+.obj-comment{margin:2px 0 0;font-size:.88rem;font-style:italic;color:rgba(255,255,255,.85)}
+.obj-bar{height:6px;border-radius:99px;background:rgba(120,165,255,.18);overflow:hidden}
+.obj-ok{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:.72rem;font-weight:700;background:rgba(110,200,140,.25);border:1px solid rgba(110,200,140,.6);color:#bff0cf;vertical-align:middle}
+.obj-minis{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.obj-minis .pcard.mini{width:52px;flex:none}
+.obj-lic.fait,.obj-game.fait{opacity:.72}
+@media (max-width:720px){
+  .obj-rank{width:24px;font-size:1.25rem}
+  .obj-art{width:44px;height:64px}
+}
+.obj-minis .pcard.mini{aspect-ratio:2/3!important;height:auto!important;border-radius:8px!important}

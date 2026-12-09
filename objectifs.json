@@ -1,0 +1,11 @@
+---
+---
+[
+{% for e in site.objectifs %}
+{
+  "annee": {{ e.annee | jsonify }},
+  "licences": {{ e.licences | jsonify }},
+  "jeux": {{ e.jeux | jsonify }}
+}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

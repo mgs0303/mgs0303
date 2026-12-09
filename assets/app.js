@@ -35,6 +35,7 @@
   let avisMin = 0;
   let avisMax = 10;
   let gotyData = [];
+  let objData = [];
 
   /* ---------- utilitaires ---------- */
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -853,6 +854,45 @@
       : `<p class="empty">Le top 10 ${esc(year)} n'est pas encore fait.</p>`}`;
   }
 
+  /* ---------- objectifs 2027 ---------- */
+  function renderObjectifs() {
+    const entry = (Array.isArray(objData) ? objData : []).find((x) => String(x.annee) === '2027') || {};
+    const isDone = (g) => g && g.status === 'Complété';
+    const lic = toList(entry.licences).map((e) => (typeof e === 'string' ? { name: e } : e)).filter((e) => e && e.name).map((e) => {
+      const members = games.filter((g) => !g.hide_series && seriesOf(g) && norm(seriesOf(g)) === norm(e.name)).sort((a, b) => (a.release_year || 0) - (b.release_year || 0));
+      const done = members.filter(isDone).length;
+      return { name: e.name, comment: e.comment || '', members, done, all: members.length > 0 && done === members.length };
+    });
+    const jeux = toList(entry.jeux).map((e) => {
+      const ref = typeof e === 'string' ? e : (e.game || e.title || '');
+      return { g: gameByRef(ref), ref, comment: typeof e === 'object' ? (e.comment || '') : '' };
+    }).filter((r) => r.ref);
+    const total = lic.length + jeux.length;
+    const fait = lic.filter((l) => l.all).length + jeux.filter((r) => isDone(r.g)).length;
+    const licHtml = lic.map((l, i) => `<div class="toprow obj-lic${l.all ? ' fait' : ''}">
+        <span class="obj-rank">${i + 1}</span>
+        <div class="obj-body"><div class="obj-name">${esc(l.name)}${l.all ? ' <span class="obj-ok">✓ Fait</span>' : ''}</div>
+        <div class="obj-meta">${l.members.length ? `${l.done} / ${l.members.length} jeu${l.members.length > 1 ? 'x' : ''} complété${l.done > 1 ? 's' : ''}` : 'Aucun jeu de cette licence dans le site pour l’instant'}</div>
+        ${l.members.length ? `<div class="obj-bar"><i style="width:${Math.round((l.done / l.members.length) * 100)}%"></i></div>` : ''}
+        ${l.comment ? `<p class="obj-comment">${esc(l.comment)}</p>` : ''}
+        ${l.members.length ? `<div class="obj-minis">${l.members.slice(0, 8).map((g) => miniPoster(g)).join('')}</div>` : ''}</div></div>`).join('');
+    const jeuHtml = jeux.map((r, i) => {
+      const g = r.g, art = g && (g.cover || g.banner), ok = isDone(g);
+      const inner = `<span class="obj-rank">${i + 1}</span>
+        <span class="obj-art">${art ? img(art, '', g.title) : ''}</span>
+        <span class="obj-body"><span class="obj-name">${esc(g ? g.title : r.ref)}${ok ? ' <span class="obj-ok">✓ Fait</span>' : ''}</span>
+        <span class="obj-meta">${g ? esc([g.status, toList(g.platform).join(', ')].filter(Boolean).join(' · ')) : 'Pas encore dans le site'}</span>
+        ${r.comment ? `<span class="obj-comment">${esc(r.comment)}</span>` : ''}</span>`;
+      return g ? `<a class="toprow obj-game${ok ? ' fait' : ''}" href="#/jeu/${encodeURIComponent(g.slug)}">${inner}</a>` : `<div class="toprow obj-game">${inner}</div>`;
+    }).join('');
+    app.innerHTML = `<section class="avis-panel obj-panel"><div class="sec-head"><h2>Objectifs 2027</h2>${total ? `<span class="count">${fait} / ${total}</span>` : ''}</div>
+      <p class="sub">Les licences et les jeux que je veux absolument faire en 2027 ✦</p>
+      ${total ? `<div class="obj-total"><i style="width:${Math.round((fait / total) * 100)}%"></i></div>` : ''}
+      ${total ? '' : '<p class="empty">Les objectifs 2027 arrivent bientôt.</p>'}
+      ${lic.length ? `<h3 class="obj-h">Licences à faire en priorité</h3><div class="obj-lics">${licHtml}</div>` : ''}
+      ${jeux.length ? `<h3 class="obj-h">Jeux à faire absolument</h3><div class="obj-games">${jeuHtml}</div>` : ''}</section>`;
+  }
+
   /* ---------- statistiques ---------- */
   const MONTHS = ['Janv', 'Févr', 'Mars', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'];
   const hrows = (items, max) => items.map(([label, n]) => `<div class="hrow"><span class="t" title="${esc(label)}">${esc(label)}</span>
@@ -1020,7 +1060,7 @@
     const h = location.hash || '#/';
     document.title = 'La-Li-Lu-Le-Log';
     const navKey = h.startsWith('#/avis') ? 'avis' : h.startsWith('#/goty') ? 'goty' : h.startsWith('#/series') ? 'series'
-      : h.startsWith('#/stats') ? 'stats' : (h === '#/' || h === '') ? 'home' : '';
+      : h.startsWith('#/2027') ? '2027' : h.startsWith('#/stats') ? 'stats' : (h === '#/' || h === '') ? 'home' : '';
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === navKey));
     document.body.classList.toggle('gotyyear', /^#\/goty\/./.test(h));
     document.body.classList.toggle('gamepage', h.startsWith('#/jeu/') || /^#\/goty\/./.test(h));
@@ -1034,12 +1074,13 @@
       return;
     }
     document.body.classList.toggle('avispage', h.startsWith('#/avis'));
-    document.body.classList.toggle('home', !/^#\/(jeu|avis|goty|series|stats|recherche)/.test(h));
+    document.body.classList.toggle('home', !/^#\/(jeu|avis|goty|series|stats|recherche|2027)/.test(h));
     if (document.activeElement !== searchInput && searchInput.value) searchInput.value = '';
     if (h.startsWith('#/jeu/')) renderGame(decodeURIComponent(h.slice(6)));
     else if (h.startsWith('#/avis')) { avisExpanded = false; renderAvis(); }
     else if (h.startsWith('#/goty')) { const gy = decodeURIComponent(h.slice(7)); if (gy) renderGoty(gy); else renderGotyIndex(); }
     else if (h.startsWith('#/series')) renderSeries();
+    else if (h.startsWith('#/2027')) renderObjectifs();
     else if (h.startsWith('#/stats')) renderStats(decodeURIComponent(h.slice(8)) || 'Tous');
     else renderHome();
     window.scrollTo({ top: restoreY, left: 0, behavior: 'instant' });
@@ -1200,9 +1241,10 @@
   Promise.all([
     fetch('games.json').then((r) => r.json()),
     fetch('goty.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
-    fetch('profile.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('profile.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('objectifs.json').then((r) => (r.ok ? r.json() : [])).catch(() => [])
   ])
-    .then(([data, goty, prof]) => { profile = prof || {}; applyTint(profile.banner); games = data.filter((g) => g && g.title); games.forEach((g) => { if (g.status === 'DEMO') g.status = 'Demo'; }); gotyData = Array.isArray(goty) ? goty : []; route(); hideBoot(); })
+    .then(([data, goty, prof, obj]) => { objData = Array.isArray(obj) ? obj : []; profile = prof || {}; applyTint(profile.banner); games = data.filter((g) => g && g.title); games.forEach((g) => { if (g.status === 'DEMO') g.status = 'Demo'; }); gotyData = Array.isArray(goty) ? goty : []; route(); hideBoot(); })
     .catch(() => { const b = document.getElementById('boot'); if (b) b.remove(); app.innerHTML = '<p class="empty">Impossible de charger les jeux. Vérifie que le site est bien en ligne sur GitHub Pages.</p>'; });
 
   /* ---------- lecteur de musique (ordinateur uniquement) ---------- */

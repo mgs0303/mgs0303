@@ -4,5 +4,7 @@ collections:
     output: false
   goty:
     output: false
+  objectifs:
+    output: false
 exclude:
   - README.md
