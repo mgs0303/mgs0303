@@ -2294,3 +2294,8 @@ body.avispage #mp:hover,body.avispage #mp:focus-visible{opacity:1!important}
   html body .avis-bar .sec-head .fold-toggle:not(#_){font-size:.76rem!important;padding-left:9px!important;padding-right:8px!important;gap:4px!important;width:100%!important;justify-content:space-between!important;min-width:0!important}
   html body .avis-bar .avis-row>.chip.avis-only:not(#_){height:38px!important;min-height:38px!important;font-size:.76rem!important;padding-left:9px!important;padding-right:8px!important;justify-content:center!important;gap:5px!important;white-space:nowrap}
 }
+
+/* v314 : téléphone, page Recherche : cartes au format des jaquettes (2/3), plus rognées */
+@media (max-width:720px){
+  html body #app>.grid.small>.pcard:not(.portrait):not(#_){aspect-ratio:2/3!important;min-height:0!important;height:auto!important}
+}
