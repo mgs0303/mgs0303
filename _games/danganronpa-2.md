@@ -20,4 +20,9 @@ mode: Solo
 playtime: 36.1
 banner: /assets/images/header-1.jpg
 cover: /assets/images/49272882a5aee80bb68bff157999c031.png
+blocks:
+  - text: DGR 2
+    type: titre
+  - text: TESTE
+    type: texte
 ---
