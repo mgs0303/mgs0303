@@ -258,6 +258,9 @@ content:
           - name: name
             label: "Nom de la licence (écris-le EXACTEMENT comme dans « Série / Licence » de tes jeux)"
             type: string
+          - name: image
+            label: "Image de la licence (optionnel, affichée en bandeau sur la carte)"
+            type: image
           - name: comment
             label: Pourquoi (optionnel)
             type: text
@@ -273,6 +276,9 @@ content:
               collection: games
               value: "{primary}"
               label: "{primary}"
+          - name: image
+            label: "Image du jeu (optionnel, sinon on garde sa jaquette)"
+            type: image
           - name: comment
             label: Pourquoi (optionnel)
             type: text

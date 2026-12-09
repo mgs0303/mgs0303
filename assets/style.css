@@ -2333,3 +2333,14 @@ body.avispage #mp:hover,body.avispage #mp:focus-visible{opacity:1!important}
   html.modal-lock,html.modal-lock body{overflow:hidden!important;overscroll-behavior:none!important}
   html.modal-lock .modal .sheet{overscroll-behavior:contain}
 }
+
+/* v318 : Objectifs 2027, image de licence (bandeau) + le lien « 2027 » du menu attire l'oeil tant qu'on n'y est pas */
+.obj-banner{width:100%;height:120px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.08);margin-bottom:6px}
+.obj-banner img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:720px){.obj-banner{height:96px}}
+@keyframes lll-shine{to{background-position:-200% center}}
+@keyframes lll-halo{0%,100%{box-shadow:0 0 0 0 rgba(157,184,255,.55),0 0 8px rgba(123,186,201,.35)}50%{box-shadow:0 0 0 7px rgba(157,184,255,0),0 0 18px rgba(176,150,255,.7)}}
+@keyframes lll-twinkle{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+html body .top nav a[data-nav="2027"]:not(.on):not(#_){position:relative;font-weight:800!important;color:transparent!important;-webkit-text-fill-color:transparent;background-image:linear-gradient(100deg,#7bbac9 0,#ffffff 22%,#c9a6ff 50%,#ffffff 78%,#7bbac9 100%)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;border-radius:999px;animation:lll-shine 2.8s linear infinite,lll-halo 2.2s ease-in-out infinite}
+html body .top nav a[data-nav="2027"]:not(.on):not(#_)::after{content:"✦";position:absolute;top:-5px;right:-3px;font-size:.78rem;line-height:1;color:#fff;-webkit-text-fill-color:#fff;animation:lll-twinkle 1.6s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){html body .top nav a[data-nav="2027"]:not(.on):not(#_),html body .top nav a[data-nav="2027"]:not(.on):not(#_)::after{animation:none!important}}

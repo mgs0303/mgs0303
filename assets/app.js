@@ -861,23 +861,23 @@
     const lic = toList(entry.licences).map((e) => (typeof e === 'string' ? { name: e } : e)).filter((e) => e && e.name).map((e) => {
       const members = games.filter((g) => !g.hide_series && seriesOf(g) && norm(seriesOf(g)) === norm(e.name)).sort((a, b) => (a.release_year || 0) - (b.release_year || 0));
       const done = members.filter(isDone).length;
-      return { name: e.name, comment: e.comment || '', members, done, all: members.length > 0 && done === members.length };
+      return { name: e.name, image: e.image || '', comment: e.comment || '', members, done, all: members.length > 0 && done === members.length };
     });
     const jeux = toList(entry.jeux).map((e) => {
       const ref = typeof e === 'string' ? e : (e.game || e.title || '');
-      return { g: gameByRef(ref), ref, comment: typeof e === 'object' ? (e.comment || '') : '' };
+      return { g: gameByRef(ref), ref, image: typeof e === 'object' ? (e.image || '') : '', comment: typeof e === 'object' ? (e.comment || '') : '' };
     }).filter((r) => r.ref);
     const total = lic.length + jeux.length;
     const fait = lic.filter((l) => l.all).length + jeux.filter((r) => isDone(r.g)).length;
     const licHtml = lic.map((l, i) => `<div class="toprow obj-lic${l.all ? ' fait' : ''}">
         <span class="obj-rank">${i + 1}</span>
-        <div class="obj-body"><div class="obj-name">${esc(l.name)}${l.all ? ' <span class="obj-ok">✓ Fait</span>' : ''}</div>
+        <div class="obj-body">${l.image ? `<div class="obj-banner">${img(l.image, '', l.name)}</div>` : ''}<div class="obj-name">${esc(l.name)}${l.all ? ' <span class="obj-ok">✓ Fait</span>' : ''}</div>
         <div class="obj-meta">${l.members.length ? `${l.done} / ${l.members.length} jeu${l.members.length > 1 ? 'x' : ''} complété${l.done > 1 ? 's' : ''}` : 'Aucun jeu de cette licence dans le site pour l’instant'}</div>
         ${l.members.length ? `<div class="obj-bar"><i style="width:${Math.round((l.done / l.members.length) * 100)}%"></i></div>` : ''}
         ${l.comment ? `<p class="obj-comment">${esc(l.comment)}</p>` : ''}
         ${l.members.length ? `<div class="obj-minis">${l.members.slice(0, 8).map((g) => miniPoster(g)).join('')}</div>` : ''}</div></div>`).join('');
     const jeuHtml = jeux.map((r, i) => {
-      const g = r.g, art = g && (g.cover || g.banner), ok = isDone(g);
+      const g = r.g, art = r.image || (g && (g.cover || g.banner)), ok = isDone(g);
       const inner = `<span class="obj-rank">${i + 1}</span>
         <span class="obj-art">${art ? img(art, '', g.title) : ''}</span>
         <span class="obj-body"><span class="obj-name">${esc(g ? g.title : r.ref)}${ok ? ' <span class="obj-ok">✓ Fait</span>' : ''}</span>
