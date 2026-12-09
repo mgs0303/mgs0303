@@ -2325,3 +2325,11 @@ body.avispage #mp:hover,body.avispage #mp:focus-visible{opacity:1!important}
   .obj-art{width:44px;height:64px}
 }
 .obj-minis .pcard.mini{aspect-ratio:2/3!important;height:auto!important;border-radius:8px!important}
+
+/* v317 : ordinateur, pastilles « Par statut » alignées à gauche à leur taille normale (elles ne s'étirent plus sur toute la largeur) ; la page derrière une fenêtre de jeu ne défile plus non plus */
+@media(min-width:721px){
+  html body .statut .filters:not(#_){justify-content:flex-start!important}
+  html body .statut .filters .chip:not(#_){flex:0 0 auto!important}
+  html.modal-lock,html.modal-lock body{overflow:hidden!important;overscroll-behavior:none!important}
+  html.modal-lock .modal .sheet{overscroll-behavior:contain}
+}

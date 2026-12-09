@@ -1129,10 +1129,19 @@
     const f = e.target.closest('[data-filter]');
     if (f && f.dataset.filter === 'home-status') {
       const s0 = document.querySelector('section.statut'); const t0 = s0 ? s0.getBoundingClientRect().top : null;
-      app.style.minHeight = app.offsetHeight + 'px';
+      const y0 = window.scrollY; const a0 = s0 ? t0 + y0 : null; // position de la section dans la page, avant le changement
+      app.style.minHeight = app.offsetHeight + 'px'; // le temps du changement : la page ne rétrécit pas d'un coup
       homeStatus = f.dataset.value; renderHome();
+      app.style.minHeight = '';
       const s1 = document.querySelector('section.statut');
-      if (t0 !== null && s1) window.scrollBy({ top: s1.getBoundingClientRect().top - t0, left: 0, behavior: 'instant' });
+      if (a0 !== null && s1) {
+        const a1 = s1.getBoundingClientRect().top + window.scrollY;
+        const target = y0 + (a1 - a0);
+        // juste la hauteur utile pour que la section reste à la même place à l'écran (plus de grand vide en bas)
+        const need = target + window.innerHeight - document.documentElement.scrollHeight;
+        if (need > 0) app.style.minHeight = (app.offsetHeight + need) + 'px';
+        window.scrollTo({ top: target, left: 0, behavior: 'instant' });
+      }
       return;
     }
     if (f) {
