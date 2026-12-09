@@ -2241,3 +2241,8 @@ body.avispage #mp:hover,body.avispage #mp:focus-visible{opacity:1!important}
 /* v305 : « N/A » plus petit dans la liste des avis (quand le jeu n'a pas de note) */
 .lr-score.na{font-size:.95rem!important;font-weight:600!important}
 .lr-score.na small{font-size:.7rem!important}
+
+/* v307 : téléphone, blocs « Par statut » : cartes au format des jaquettes (2/3) pour qu'elles ne soient plus rognées */
+@media (max-width:720px){
+  :is(#app,body) section.statut .group .grid>.pcard:not(.portrait):has(.pc-cov){aspect-ratio:2/3!important;min-height:0!important}
+}
