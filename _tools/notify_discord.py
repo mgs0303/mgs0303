@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Envoie un message sur Discord (webhook) quand une fiche de _games/ reçoit son PREMIER avis.
+"""Envoie un message sur Discord (webhook) :
+- quand un NOUVEAU jeu est ajouté dans _games/ (avec ou sans avis) ;
+- quand une fiche existante reçoit son PREMIER avis.
+Les autres modifications (note, statut, progression, avis déjà publié retouché...) n'envoient rien.
 Usage : python3 _tools/notify_discord.py <sha_avant> [--dry]
 Le webhook est lu dans la variable d'environnement DISCORD_WEBHOOK (secret GitHub).
 """
@@ -41,14 +44,22 @@ def main():
         print("Pas de DISCORD_WEBHOOK : aucune notification envoyée."); return
     if not before or set(before) == {"0"} or sh("git", "cat-file", "-e", before).returncode != 0:
         print("Pas de commit de départ : rien à comparer."); return
-    files = sh("git", "diff", "--name-only", "--diff-filter=AM", before, "HEAD", "--", "_games/*.md").stdout.split()
-    for f in files:
+    diff = sh("git", "diff", "--name-status", "--diff-filter=AM", before, "HEAD", "--", "_games/*.md").stdout
+    for line in diff.splitlines():
+        parts = line.split("\t", 1)
+        if len(parts) != 2:
+            continue
+        kind, f = parts[0], parts[1].strip().strip('"')
+        if not os.path.exists(f):
+            continue
         new = fm(open(f, encoding="utf-8").read())
         old = sh("git", "show", f"{before}:{f}")
-        old = fm(old.stdout) if old.returncode == 0 else {}
+        is_new = kind == "A" or old.returncode != 0
+        old = {} if is_new else fm(old.stdout)
         txt = avis(new)
-        if not txt or avis(old):
-            continue  # pas d'avis, ou avis déjà publié avant
+        first_review = bool(txt) and not avis(old)
+        if not is_new and not first_review:
+            continue  # simple modification d'une fiche existante : pas de notification
         slug = os.path.splitext(os.path.basename(f))[0]
         title = str(new.get("title") or slug)
         fields = []
@@ -59,16 +70,29 @@ def main():
         plat = new.get("platform")
         if plat:
             fields.append({"name": "Plateforme", "value": ", ".join(plat) if isinstance(plat, list) else str(plat), "inline": True})
-        embed = {
-            "title": f"📝 Nouvel avis : {title}",
-            "url": f"{SITE}/jeu/{slug}/",
-            "description": excerpt(txt),
-            "color": 0x7BBAC9,
-            "fields": fields,
-            "footer": {"text": "La-Li-Lu-Le-Log 🐍 · lire l'avis en entier sur le site"},
-        }
+        if txt:
+            head = "📝 Nouveau jeu avec avis" if is_new else "📝 Nouvel avis"
+            embed = {
+                "title": f"{head} : {title}",
+                "url": f"{SITE}/jeu/{slug}/",
+                "description": excerpt(txt),
+                "color": 0x7BBAC9,
+                "fields": fields,
+                "footer": {"text": "La-Li-Lu-Le-Log 🐍 · lire l'avis en entier sur le site"},
+            }
+        else:
+            embed = {
+                "title": f"🎮 Nouveau jeu : {title}",
+                "url": f"{SITE}/jeu/{slug}/",
+                "description": "Un nouveau jeu vient d'arriver sur le blog !",
+                "color": 0xE0B84F,
+                "fields": fields,
+                "footer": {"text": "La-Li-Lu-Le-Log 🐍 · voir la fiche sur le site"},
+            }
         if os.path.exists(f"assets/share/{slug}.jpg"):
             embed["image"] = {"url": f"{RAW}/assets/share/{slug}.jpg"}
+        elif new.get("cover"):
+            embed["thumbnail"] = {"url": RAW + "/" + str(new["cover"]).lstrip("/")}
         payload = {"username": "La-Li-Lu-Le-Log", "embeds": [embed]}
         if dry:
             print(json.dumps(payload, ensure_ascii=False, indent=1)); continue
