@@ -954,6 +954,12 @@
     modal.querySelector('.close').focus();
   }
   function closeModal() { modal.hidden = true; modal.innerHTML = ''; document.body.style.overflow = ''; document.documentElement.classList.remove('modal-lock'); }
+  // téléphone : tant que la fenêtre d'un jeu est ouverte, un glissé ne fait ni défiler la page derrière ni bouger la barre du navigateur
+  modal.addEventListener('touchmove', (e) => {
+    if (modal.hidden) return;
+    const sh = modal.querySelector('.sheet');
+    if (!sh || !sh.contains(e.target) || sh.scrollHeight <= sh.clientHeight + 1) e.preventDefault();
+  }, { passive: false });
 
   /* ---------- visionneuse d'images ---------- */
   const lb = document.getElementById('lightbox');
