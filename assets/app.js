@@ -16,7 +16,7 @@
   const COMPLETION_ICONS = { 'Main Story': '🎯', 'Main + Sides': '🧭', '100%': '🎖️', 'Endless': '⏳', 'N/A': '❌' };
 
   // Mets ton pseudo Twitter / X ici, sans le @ (laisse vide pour cacher le lien)
-  const TWITTER = 'bitterchocosan';
+  const TWITTER = 'raidenpilled';
 
   const app = document.getElementById('app');
   const searchInput = document.getElementById('search');
