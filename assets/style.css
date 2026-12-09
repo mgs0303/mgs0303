@@ -2279,3 +2279,18 @@ body.avispage #mp:hover,body.avispage #mp:focus-visible{opacity:1!important}
   html body .lightbox button.lb-prev:not(#_),html body .lightbox button.lb-next:not(#_){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:52px!important;height:72px!important;color:#fff!important;filter:drop-shadow(0 1px 5px rgba(0,0,0,.85))}
   html body .lightbox button.lb-prev svg,html body .lightbox button.lb-next svg{width:34px!important;height:34px!important}
 }
+
+/* v313 : téléphone, filtres de la page Jeux sur 2 lignes (3 + 2) */
+@media (max-width:720px){
+  html body .avis-bar .sec-head .fold:not(#_){grid-column:1/3!important;order:3!important}
+  html body .avis-bar .avis-row>.chip.avis-only:not(#_){grid-column:3/5!important;order:4!important;justify-self:stretch!important}
+  html body .avis-bar .sec-head>.dd.right:not(.sizesel):not(#_){grid-column:5/7!important;order:5!important}
+  html body .avis-bar .avis-row>.dd.yearsel:not(.note):not(#_){grid-column:1/4!important;order:6!important}
+  html body .avis-bar .avis-row>.dd:not(.note):not(.yearsel):not(#_){grid-column:4/7!important;order:7!important}
+  html body .avis-bar .fold:not(#_) .dd-btn,html body .avis-bar .chip.avis-only:not(#_),html body .avis-bar .sec-head>.dd.right:not(#_) .dd-btn{font-size:.8rem!important;padding-left:10px!important;padding-right:8px!important;gap:5px!important}
+}
+/* v313b : même hauteur, et flèche de « Plus récent » visible */
+@media (max-width:720px){
+  html body .avis-bar .sec-head .fold-toggle:not(#_){font-size:.76rem!important;padding-left:9px!important;padding-right:8px!important;gap:4px!important;width:100%!important;justify-content:space-between!important;min-width:0!important}
+  html body .avis-bar .avis-row>.chip.avis-only:not(#_){height:38px!important;min-height:38px!important;font-size:.76rem!important;padding-left:9px!important;padding-right:8px!important;justify-content:center!important;gap:5px!important;white-space:nowrap}
+}
