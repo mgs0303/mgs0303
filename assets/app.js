@@ -869,33 +869,33 @@
     }).filter((r) => r.ref);
     const total = lic.length + jeux.length;
     const fait = lic.filter((l) => l.all).length + jeux.filter((r) => isDone(r.g)).length;
-    const badges = (i, ok) => `<span class="obj-rank">${i + 1}</span>${ok ? '<span class="obj-ok">✓ Fait</span>' : ''}`;
     const note = (c) => (c ? `<p class="obj-comment">${esc(c)}</p>` : '');
-    // l'image est toujours montrée en entier (jamais rognée) : même hauteur pour toutes, la largeur suit l'image
-    const tile = (tag, attrs, art, alt, i, ok, name, meta, bar, comment) => `<div class="obj-tile${ok ? ' fait' : ''}">
-      <${tag} class="obj-pic${art ? '' : ' noart'}"${attrs}>${art ? img(art, '', alt) : ''}${badges(i, ok)}</${tag}>
-      <div class="obj-txt"><div class="obj-name">${esc(name)}</div><div class="obj-meta">${esc(meta)}</div>${bar}${note(comment)}</div></div>`;
+    // même carte que sur le reste du site : image qui remplit la carte, titre en haut, pastilles et note en bas
+    const wide = (tag, attrs, art, alt, i, ok, name, chips, right, bar, comment) => `<div class="obj-item${ok ? ' fait' : ''}">
+      <${tag} class="pcard obj-wide${art ? '' : ' noart'}"${attrs}>${art ? img(art, 'pc-img', alt) : ''}<span class="obj-rank">${i + 1}</span>
+        <span class="pc-body"><span class="pc-name">${esc(name)}</span>
+          <span class="pc-row"><span class="pc-tags">${chips.map((t) => `<span>${esc(t)}</span>`).join('')}</span>${right ? `<span class="pc-note">${esc(right)}</span>` : ''}</span>
+          ${bar}</span></${tag}>${note(comment)}</div>`;
     const licHtml = lic.map((l, i) => {
-      const cg = l.members.find((g) => g.cover) || l.members.find((g) => g.banner);
-      const art = l.image || (cg && (cg.cover || cg.banner));
+      const cg = l.members.find((g) => g.banner) || l.members.find((g) => g.cover);
+      const art = l.image || (cg && (cg.banner || cg.cover));
       const pct = l.members.length ? Math.round((l.done / l.members.length) * 100) : 0;
-      const meta = l.members.length ? `${l.done} / ${l.members.length} jeu${l.members.length > 1 ? 'x' : ''} complété${l.done > 1 ? 's' : ''}` : 'Aucun jeu de cette licence dans le site';
+      const chips = [l.members.length ? `${l.done} / ${l.members.length} complété${l.done > 1 ? 's' : ''}` : 'Aucun jeu dans le site'];
       const link = window.innerWidth > 720; // pas de page Séries sur téléphone
-      return tile(link ? 'a' : 'div', link ? ` href="#/series" data-oseries="${esc(l.name)}"` : '', art, l.name, i, l.all, l.name, meta, l.members.length ? `<div class="obj-bar"><i style="width:${pct}%"></i></div>` : '', l.comment);
+      return wide(link ? 'a' : 'div', link ? ` href="#/series" data-oseries="${esc(l.name)}"` : '', art, l.name, i, l.all, l.name, chips, l.all ? '✓ Fait' : '', l.members.length ? `<span class="obj-bar"><i style="width:${pct}%"></i></span>` : '', l.comment);
     }).join('');
     const jeuHtml = jeux.map((r, i) => {
-      const g = r.g, art = r.image || (g && (g.cover || g.banner)), ok = isDone(g);
-      const meta = g ? [g.status, toList(g.platform).join(', ')].filter(Boolean).join(' · ') : 'Pas encore dans le site';
-      return tile(g ? 'a' : 'div', g ? ` href="#/jeu/${encodeURIComponent(g.slug)}"` : '', art, g ? g.title : r.ref, i, ok, g ? g.title : r.ref, meta, '', r.comment);
+      const g = r.g, art = r.image || (g && (g.banner || g.cover)), ok = isDone(g);
+      const chips = g ? toList(g.genre).slice(0, 2) : ['Pas encore dans le site'];
+      const right = ok ? (hasNote(g) ? `${noteText(g)} / 10` : '✓ Fait') : '';
+      return wide(g ? 'a' : 'div', g ? ` href="#/jeu/${encodeURIComponent(g.slug)}"` : '', art, g ? g.title : r.ref, i, ok, g ? g.title : r.ref, chips, right, '', r.comment);
     }).join('');
     app.innerHTML = `<section class="avis-panel obj-panel"><div class="sec-head"><h2>Objectifs 2027</h2>${total ? `<span class="count">${fait} / ${total}</span>` : ''}</div>
       <p class="sub">Les licences et les jeux que je veux absolument faire en 2027 ✦</p>
       ${total ? `<div class="obj-total"><i style="width:${Math.round((fait / total) * 100)}%"></i></div>` : ''}
       ${total ? '' : '<p class="empty">Les objectifs 2027 arrivent bientôt.</p>'}
-      ${lic.length ? `<h3 class="obj-h">Licences à faire en priorité</h3><div class="obj-flow">${licHtml}</div>` : ''}
-      ${jeux.length ? `<h3 class="obj-h">Jeux à faire absolument</h3><div class="obj-flow">${jeuHtml}</div>` : ''}</section>`;
-    const fit = (im) => { const w = im.naturalHeight ? (im.naturalWidth / im.naturalHeight) * im.offsetHeight : 0; const box = im.closest('.obj-flow'); if (box && w > box.clientWidth) { im.style.height = 'auto'; im.style.width = '100%'; } };
-    app.querySelectorAll('.obj-pic img').forEach((im) => { if (im.complete) fit(im); else im.addEventListener('load', () => fit(im), { once: true }); });
+      ${lic.length ? `<h3 class="obj-h">Licences à faire en priorité</h3><div class="pgrid obj-pgrid">${licHtml}</div>` : ''}
+      ${jeux.length ? `<h3 class="obj-h">Jeux à faire absolument</h3><div class="pgrid obj-pgrid">${jeuHtml}</div>` : ''}</section>`;
   }
 
   /* ---------- statistiques ---------- */
