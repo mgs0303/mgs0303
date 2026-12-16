@@ -1,6 +1,6 @@
 ---
 title: Attack on Titan 3 / A.O.T. 3
-status: En attente de sortie
+status: Priorité backlog
 start_date: 2026-12-10
 no_start_date: false
 end_date: 2026-11-12
