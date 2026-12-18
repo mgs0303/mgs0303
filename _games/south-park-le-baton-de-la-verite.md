@@ -1,10 +1,11 @@
 ---
 title: "South Park : Le Bâton de la vérité"
-status: Partie en cours
-progress: 10
+status: Complété
+progress: 100
 start_date: 2026-11-27
 no_start_date: false
-no_end_date: true
+end_date: 2026-12-18
+no_end_date: false
 release_year: 2014
 genre:
   - RPG
@@ -13,9 +14,21 @@ genre:
 hide_series: false
 publisher: Ubisoft
 developer: Obsidian Entertainment
-completion: N/A
+note: 9
+completion: Main + Sides
 platform: Steam PC
 mode: Solo
+playtime: 12
 banner: /assets/images/208e43f0e45c4c78cafadb83d2888cb6.png
 cover: /assets/images/bfe9c84a2ab31091e06f68aaebaa556b.jpg
+blocks:
+  - text: "South Park : Le Bâton de la vérité"
+    type: titre
+  - text: >-
+      Incroyable, je l'avais un peu laissé de côté pour me concentrer sur
+      d'autres jeux et je pensais j'allais avoir la flemme de le finir mais pas
+      du tout ! L'histoire est super courte 9 heures sans les quêtes annexes,
+      les combats sont super fluide et agréable franchement je m'attendais à
+      rien mais je repars bien heureuse de cette expérience !
+    type: texte
 ---
