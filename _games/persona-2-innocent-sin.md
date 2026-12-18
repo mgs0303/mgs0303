@@ -1,7 +1,7 @@
 ---
 title: Persona 2 Innocent Sin
 status: Partie en cours
-progress: 25
+progress: 65
 start_date: 2026-06-24
 no_start_date: false
 end_date: 2026-11-17
