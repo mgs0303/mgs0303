@@ -1,6 +1,6 @@
 ---
 title: Path of Exile 2
-status: Endless
+status: Partie en cours
 progress: 2
 start_date: 2026-12-20
 no_start_date: false
