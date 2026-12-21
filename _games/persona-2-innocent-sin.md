@@ -20,7 +20,7 @@ platform: PPSSPP
 mode: Solo
 playtime: 37
 banner: /assets/images/e7c11dd78b19492def81a736e98949cd.png
-cover: /assets/images/4dc473f8575d22fe032d7ee009cd581c.png
+cover: /assets/images/f755dd975394a5ff693434070f8f8376.png
 blocks:
   - text: Persona 2 Innocent Sin
     type: titre
