@@ -15,7 +15,7 @@ hide_series: false
 publisher: ATLUS
 developer: ATLUS
 note: 7
-completion: N/A
+completion: Main Story
 platform: PPSSPP
 mode: Solo
 playtime: 37
