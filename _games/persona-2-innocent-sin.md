@@ -19,8 +19,8 @@ completion: Main Story
 platform: PPSSPP
 mode: Solo
 playtime: 37
-banner: /assets/images/e7c11dd78b19492def81a736e98949cd.png
-cover: /assets/images/f755dd975394a5ff693434070f8f8376.png
+banner: /assets/images/e7c11dd78b19492def81a736e98949cd.webp
+cover: /assets/images/f755dd975394a5ff693434070f8f8376.webp
 blocks:
   - text: Persona 2 Innocent Sin
     type: titre
@@ -47,15 +47,15 @@ blocks:
       jeu.
     type: texte
   - images:
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261007150139479.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261007160629861.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261213125330764.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261213134539582.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261220185042840.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261220185901896.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261220210726258.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261221012937375.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261221015825386.png
-      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261221020118528.png
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261007150139479.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261007160629861.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261213125330764.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261213134539582.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261220185042840.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261220185901896.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261220210726258.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261221012937375.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261221015825386.webp
+      - /assets/images/P2/MedalTVPPSSPPAPSPEmulator20261221020118528.webp
     type: galerie
 ---

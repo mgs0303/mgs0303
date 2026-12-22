@@ -18,6 +18,6 @@ completion: Main + Sides
 platform: Steam PC
 mode: Solo
 playtime: 14.5
-banner: /assets/images/header (1)-1.jpg
-cover: /assets/images/MV5BNThlYTBjNmYtNTIxNS00Nzk5LWIxMjAtZTFjZjAwZDE5OWYzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg
+banner: /assets/images/header (1)-1.webp
+cover: /assets/images/MV5BNThlYTBjNmYtNTIxNS00Nzk5LWIxMjAtZTFjZjAwZDE5OWYzXkEyXkFqcGc@._V1_FMjpg_UX1000_.webp
 ---

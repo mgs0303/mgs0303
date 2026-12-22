@@ -20,5 +20,5 @@ mode: Solo
 banner: >-
   /assets/images/tomb-raider-i-iii-remastered-starring-lara-croft-pc-jeu-steam-europe-cover
   (1).jpg
-cover: /assets/images/c7cc7c9e1bebd8802a9044957e025e7a.png
+cover: /assets/images/c7cc7c9e1bebd8802a9044957e025e7a.webp
 ---

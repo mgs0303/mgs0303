@@ -20,8 +20,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 12.5
-banner: /assets/images/capsule_616x353-2.jpg
-cover: /assets/images/de30360a34ecc20c9d85196165b85aa2.png
+banner: /assets/images/capsule_616x353-2.webp
+cover: /assets/images/de30360a34ecc20c9d85196165b85aa2.webp
 blocks:
   - type: titre
     text: Devil May Cry 5
@@ -86,16 +86,16 @@ blocks:
       5 n'a rien de bien.
   - type: galerie
     images:
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260822171724046.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260822172131178.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260822175243578.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260823120352304.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260823121319141.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260823124158897.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260823133603589.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260824015808455.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260824145103528.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260824184117167.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260825145535091.png
-      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260825155803848.png
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260822171724046.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260822172131178.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260822175243578.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260823120352304.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260823121319141.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260823124158897.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260823133603589.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260824015808455.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260824145103528.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260824184117167.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260825145535091.webp
+      - /assets/images/DMC 5/MedalTVDEVILMAYCRY520260825155803848.webp
 ---

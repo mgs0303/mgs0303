@@ -17,8 +17,8 @@ note: 4
 completion: Main + Sides
 platform: Steam PC
 mode: Solo
-banner: /assets/images/capsule_616x353 (4).jpg
-cover: /assets/images/a7f063b2b3f8315562ecf58ac1eea30a.jpg
+banner: /assets/images/capsule_616x353 (4).webp
+cover: /assets/images/a7f063b2b3f8315562ecf58ac1eea30a.webp
 blocks:
   - type: titre
     text: Paradise

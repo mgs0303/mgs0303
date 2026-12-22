@@ -17,6 +17,6 @@ developer: Warhorse Studios
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/capsule_616x353-6.jpg
-cover: /assets/images/38224a49b1b6f4943b253ec4e9288537.png
+banner: /assets/images/capsule_616x353-6.webp
+cover: /assets/images/38224a49b1b6f4943b253ec4e9288537.webp
 ---
