@@ -30,7 +30,7 @@ jobs:
           from urllib.parse import quote
           from PIL import Image, ImageOps
 
-          QUALITE = 92     # qualité des JPG (les PNG sont convertis sans perte)
+          QUALITE = 95     # JPG ; les PNG sont convertis sans aucune perte
           IGNORER = ('favicon', 'apple-touch-icon', 'icon-', 'og-image')
           TEXTES = {'.md', '.mdx', '.html', '.css', '.js', '.jsx', '.ts', '.tsx',
                     '.astro', '.vue', '.json', '.yml', '.yaml', '.toml'}
@@ -52,7 +52,10 @@ jobs:
               if img.mode not in ('RGB', 'RGBA'):
                   img = img.convert('RGBA')
               options = {'icc_profile': img.info.get('icc_profile')}  # garde les couleurs
-              options.update(quality=QUALITE, method=6)
+              if f.suffix.lower() == '.png':
+                  options.update(lossless=True, exact=True)
+              else:
+                  options.update(quality=QUALITE, method=6)
               img.save(cible, 'WEBP', **options)
               f.unlink()
               faits[f.name] = cible.name
