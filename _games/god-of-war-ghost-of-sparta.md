@@ -45,4 +45,12 @@ blocks:
       of war l'histoire ce suit vraiment contrairement à DMC ou là faire l'ordre
       chronologique est 10x mieux !
     type: texte
+  - images:
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222121026377.webp
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222121118332.webp
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222125917766.webp
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222155100472.webp
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222203411043.webp
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222213500884.png
+    type: galerie
 ---
