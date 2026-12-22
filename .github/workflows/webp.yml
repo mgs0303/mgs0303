@@ -1,0 +1,84 @@
+# À placer dans : .github/workflows/webp.yml
+name: Images en WebP
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.jpg', '**.jpeg', '**.png', '**.JPG', '**.JPEG', '**.PNG']
+  workflow_dispatch:   # bouton "Run workflow" pour lancer à la main
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: webp
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Convertir et mettre à jour les liens
+        run: |
+          python - <<'PY'
+          import re, subprocess
+          from collections import Counter
+          from pathlib import Path
+          from urllib.parse import quote
+          from PIL import Image, ImageOps
+
+          QUALITE = 92     # qualité des JPG (les PNG sont convertis sans perte)
+          IGNORER = ('favicon', 'apple-touch-icon', 'icon-', 'og-image')
+          TEXTES = {'.md', '.mdx', '.html', '.css', '.js', '.jsx', '.ts', '.tsx',
+                    '.astro', '.vue', '.json', '.yml', '.yaml', '.toml'}
+
+          fichiers = [Path(f) for f in subprocess.check_output(
+              ['git', 'ls-files', '-z']).decode().split('\0') if f]
+          noms = Counter(f.name for f in fichiers)
+          faits = {}
+
+          for f in fichiers:
+              if f.suffix.lower() not in ('.jpg', '.jpeg', '.png') or not f.as_posix().startswith('assets/images/'):
+                  continue
+              cible = f.with_suffix('.webp')
+              # on saute les icônes et les noms ambigus
+              if f.name.startswith(IGNORER) or noms[f.name] > 1 or cible.exists():
+                  print('ignoré :', f)
+                  continue
+              img = ImageOps.exif_transpose(Image.open(f))  # garde l'orientation
+              if img.mode not in ('RGB', 'RGBA'):
+                  img = img.convert('RGBA')
+              options = {'icc_profile': img.info.get('icc_profile')}  # garde les couleurs
+              options.update(quality=QUALITE, method=6)
+              img.save(cible, 'WEBP', **options)
+              f.unlink()
+              faits[f.name] = cible.name
+
+          for f in fichiers:
+              if f.suffix.lower() not in TEXTES or not f.exists() or '.github' in f.parts:
+                  continue
+              avant = texte = f.read_text(encoding='utf-8', errors='surrogateescape')
+              for ancien, nouveau in faits.items():
+                  for a, n in ((ancien, nouveau), (quote(ancien), quote(nouveau))):
+                      texte = re.sub(r'(?<![\w.%-])' + re.escape(a) + r'(?!\w)',
+                                     lambda m: n, texte)
+              if texte != avant:
+                  f.write_text(texte, encoding='utf-8', errors='surrogateescape')
+          print(len(faits), 'image(s) convertie(s)')
+          PY
+      - name: Enregistrer les changements
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Conversion des images en WebP"
+          git pull --rebase
+          git push
+          # relance la publication GitHub Pages (mode "Deploy from a branch")
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
