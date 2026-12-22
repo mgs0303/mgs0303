@@ -1,5 +1,5 @@
 ---
-title: "God of War: Ascension"
+title: God of War Ascension
 status: Dropped
 progress: 5
 start_date: 2026-12-01
