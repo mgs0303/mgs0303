@@ -1,0 +1,71 @@
+# À placer dans : .github/workflows/restaurer.yml  (à lancer UNE seule fois)
+name: Restaurer le site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  restaurer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Annuler la conversion et les modifications du code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/fix.py <<'PY'
+          import re, subprocess, os
+          files = subprocess.check_output(['git', 'diff', '--name-only', '--diff-filter=U', '-z']).decode().split('\0')
+          for f in filter(None, files):
+              if not f.startswith('_games/'):
+                  raise SystemExit('Conflit inattendu : ' + f)
+              subprocess.check_call(['git', 'checkout', '--ours', '--', f])  # garde tes dernières saisies
+              text = open(f, encoding='utf-8').read()
+              def original(m):
+                  for ext in ('.png', '.jpg', '.jpeg', '.PNG', '.JPG', '.JPEG'):
+                      p = m.group(1) + ext
+                      if os.path.exists(re.sub(r'\s*\n\s*', ' ', p).lstrip('/')):
+                          return p
+                  return m.group(0)
+              text = re.sub(r'(/assets/images/(?:[^\n]|\n  (?=\())*?)\.webp', original, text)
+              open(f, 'w', encoding='utf-8').write(text)
+              subprocess.check_call(['git', 'add', '--', f])
+              print('corrigé :', f, re.findall(r'\S*\.webp', text))
+          PY
+          # du plus récent au plus ancien : mes modifications + toutes les conversions
+          for c in $(git log --format='%h %s' | awk '/Conversion des images en WebP/ || $1 ~ /^(7e926e8|ef7b0dc|0c59ac4|7cbed1a|80da441)/ {print $1}'); do
+            git revert --no-commit "$c" || python3 /tmp/fix.py
+          done
+          # répare les liens vers des .webp qui n'existent plus
+          cat > /tmp/liens.py <<'PY'
+          import re, glob, os, subprocess
+          def chemin(p):
+              return re.sub(r'\s*\n\s*', ' ', p).lstrip('/')
+          def original(m):
+              if not os.path.exists(chemin(m.group(0))):
+                  for ext in ('.png', '.jpg', '.jpeg', '.PNG', '.JPG', '.JPEG'):
+                      if os.path.exists(chemin(m.group(1) + ext)):
+                          return m.group(1) + ext
+              return m.group(0)
+          for f in glob.glob('_games/*.md') + glob.glob('_objectifs/*.md') + ['profile.md']:
+              if not os.path.exists(f):
+                  continue
+              avant = open(f, encoding='utf-8').read()
+              apres = re.sub(r'(/?assets/images/(?:[^\n"\]\[]|\n  (?=\())*?)\.webp', original, avant)
+              if apres != avant:
+                  open(f, 'w', encoding='utf-8').write(apres)
+                  subprocess.check_call(['git', 'add', '--', f])
+                  print('liens réparés :', f)
+          PY
+          python3 /tmp/liens.py
+          git commit -m "Restauration du site d'avant la conversion WebP"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
