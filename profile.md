@@ -1,6 +1,6 @@
 ---
-banner: /assets/images/Frame 2.webp
-avatar: /assets/images/Naoto Shirogane.webp
+banner: /assets/images/Frame 2.png
+avatar: /assets/images/Naoto Shirogane.jpg
 display_name: 𝒎𝒂’ ଘ( ᴗ͈ ᴗ͈)ഒ
 twitter: raidenpilled
 bio: kya pwo kya kya !!! pow pow :33

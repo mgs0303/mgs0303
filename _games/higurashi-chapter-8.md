@@ -18,6 +18,6 @@ completion: 100%
 platform: Steam PC
 mode: Solo
 playtime: 24.6
-banner: /assets/images/4225494621f961927ffd94fc7af8f1bf.webp
-cover: /assets/images/239615cdad6f0a605a29424644b7188e.webp
+banner: /assets/images/4225494621f961927ffd94fc7af8f1bf.jpg
+cover: /assets/images/239615cdad6f0a605a29424644b7188e.jpg
 ---

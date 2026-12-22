@@ -16,6 +16,6 @@ developer: KOEI TECMO GAMES CO., LTD.
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/attack-on-titan-3-a-o-t-3-pc-steam-cover.webp
+banner: /assets/images/attack-on-titan-3-a-o-t-3-pc-steam-cover.jpg
 cover: /assets/images/attack_on_titan_3_a.o.t._3_1.webp
 ---

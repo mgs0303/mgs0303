@@ -19,8 +19,8 @@ completion: Main Story
 platform: Duckstation
 mode: Solo
 playtime: 17
-banner: /assets/images/87eb9d4eaa03cf39630cf48a920d1920.webp
-cover: /assets/images/7f403e32bd9687f837715e419a9dfebe.webp
+banner: /assets/images/87eb9d4eaa03cf39630cf48a920d1920.png
+cover: /assets/images/7f403e32bd9687f837715e419a9dfebe.png
 blocks:
   - type: titre
     text: Metal Gear Solid (1998)
@@ -46,11 +46,11 @@ blocks:
       jeu parce que j'ai découvert un univers incroyable
   - type: galerie
     images:
-      - /assets/images/MGS 1/Capture d'écran 2026-05-15 164209.webp
-      - /assets/images/MGS 1/Capture d'écran 2026-05-16 181044.webp
-      - /assets/images/MGS 1/Capture d'écran 2026-05-17 005002.webp
-      - /assets/images/MGS 1/Capture d'écran 2026-05-17 010243.webp
-      - /assets/images/MGS 1/Capture d'écran 2026-05-17 013802.webp
-      - /assets/images/MGS 1/Capture d'écran 2026-05-16 182058.webp
-      - /assets/images/MGS 1/Capture d'écran 2026-05-17 015602.webp
+      - /assets/images/MGS 1/Capture d'écran 2026-05-15 164209.png
+      - /assets/images/MGS 1/Capture d'écran 2026-05-16 181044.png
+      - /assets/images/MGS 1/Capture d'écran 2026-05-17 005002.png
+      - /assets/images/MGS 1/Capture d'écran 2026-05-17 010243.png
+      - /assets/images/MGS 1/Capture d'écran 2026-05-17 013802.png
+      - /assets/images/MGS 1/Capture d'écran 2026-05-16 182058.png
+      - /assets/images/MGS 1/Capture d'écran 2026-05-17 015602.png
 ---

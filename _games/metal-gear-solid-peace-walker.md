@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 21
-banner: /assets/images/cc54fe31c99a26fc0e3cda495306402c.webp
-cover: /assets/images/0e389ec6972ea32999fbbf4fe01ac954.webp
+banner: /assets/images/cc54fe31c99a26fc0e3cda495306402c.png
+cover: /assets/images/0e389ec6972ea32999fbbf4fe01ac954.jpg
 blocks:
   - type: titre
     text: Metal Gear Solid Peace Walker
@@ -42,11 +42,11 @@ blocks:
   - type: galerie
     images:
       - /assets/images/MGS Peace
-        Walker/MedalTVMETALGEARSOLIDPeaceWalkerMasterCollectionVersion20261015124624236.webp
+        Walker/MedalTVMETALGEARSOLIDPeaceWalkerMasterCollectionVersion20261015124624236.png
       - /assets/images/MGS Peace
-        Walker/MedalTVMETALGEARSOLIDPeaceWalkerMasterCollectionVersion20261018142106517.webp
+        Walker/MedalTVMETALGEARSOLIDPeaceWalkerMasterCollectionVersion20261018142106517.png
       - /assets/images/MGS Peace
-        Walker/MedalTVMETALGEARSOLIDPeaceWalkerMasterCollectionVersion20261019181123901.webp
+        Walker/MedalTVMETALGEARSOLIDPeaceWalkerMasterCollectionVersion20261019181123901.png
       - /assets/images/MGS Peace
-        Walker/MedalTVMETALGEARSOLIDPeaceWalkerMasterCollectionVersion20261022154023620.webp
+        Walker/MedalTVMETALGEARSOLIDPeaceWalkerMasterCollectionVersion20261022154023620.png
 ---

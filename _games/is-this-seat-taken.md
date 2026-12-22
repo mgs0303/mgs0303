@@ -19,5 +19,5 @@ platform: Steam PC
 mode: Solo
 playtime: 9.4
 banner: /assets/images/c59f00bf53569566be288a8446782bf73338ebf05e0285ed996c1b850cfb3bc0.avif
-cover: /assets/images/Key Art Vertical.webp
+cover: /assets/images/Key Art Vertical.png
 ---

@@ -21,8 +21,8 @@ completion: Main Story
 platform: RPCS3
 mode: Solo
 playtime: 8
-banner: /assets/images/cc004e653cc78176c82cba30329b1c68.webp
-cover: /assets/images/59cd8e4c312866a6e8fc01bb0b5f3f56.webp
+banner: /assets/images/cc004e653cc78176c82cba30329b1c68.png
+cover: /assets/images/59cd8e4c312866a6e8fc01bb0b5f3f56.png
 blocks:
   - text: God Of War III
     type: titre
@@ -54,15 +54,15 @@ blocks:
       mais du peu que j'ai vu, c'est incroyable d'avoir sorti ça en 2010 !
     type: texte
   - images:
-      - /assets/images/GOW 3/BCES00510_screenshot_2026_11_30_01_17_53.webp
-      - /assets/images/GOW 3/MedalTVRPCS320261128231723144.webp
-      - /assets/images/GOW 3/MedalTVRPCS320261128234822511.webp
-      - /assets/images/GOW 3/MedalTVRPCS320261129004512055.webp
-      - /assets/images/GOW 3/BCES00510_screenshot_2026_11_29_00_45_34.webp
-      - /assets/images/GOW 3/BCES00510_screenshot_2026_11_30_15_39_29.webp
-      - /assets/images/GOW 3/MedalTVRPCS320261129210241570.webp
-      - /assets/images/GOW 3/MedalTVRPCS320261129234851059.webp
-      - /assets/images/GOW 3/MedalTVRPCS320261129170532439.webp
-      - /assets/images/GOW 3/BCES00510_screenshot_2026_11_30_17_11_10.webp
+      - /assets/images/GOW 3/BCES00510_screenshot_2026_11_30_01_17_53.png
+      - /assets/images/GOW 3/MedalTVRPCS320261128231723144.png
+      - /assets/images/GOW 3/MedalTVRPCS320261128234822511.png
+      - /assets/images/GOW 3/MedalTVRPCS320261129004512055.png
+      - /assets/images/GOW 3/BCES00510_screenshot_2026_11_29_00_45_34.png
+      - /assets/images/GOW 3/BCES00510_screenshot_2026_11_30_15_39_29.png
+      - /assets/images/GOW 3/MedalTVRPCS320261129210241570.png
+      - /assets/images/GOW 3/MedalTVRPCS320261129234851059.png
+      - /assets/images/GOW 3/MedalTVRPCS320261129170532439.png
+      - /assets/images/GOW 3/BCES00510_screenshot_2026_11_30_17_11_10.png
     type: galerie
 ---

@@ -17,8 +17,8 @@ note: 1
 completion: Main Story
 platform: Steam PC
 mode: Solo
-banner: /assets/images/H2x1_NSwitchDS_DevilMayCry2.webp
-cover: /assets/images/e8d672f3e5e067ef82d0b0463bf6878c.webp
+banner: /assets/images/H2x1_NSwitchDS_DevilMayCry2.jpg
+cover: /assets/images/e8d672f3e5e067ef82d0b0463bf6878c.png
 blocks:
   - type: titre
     text: Devil May Cry 2

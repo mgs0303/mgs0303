@@ -20,7 +20,7 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 banner: /assets/images/a867653e238e182ddc0807682c77a11d8784a723f0a0c968f6873b4858e848f6.avif
-cover: /assets/images/132de569a9b2c91ed218660eb634a4e3.webp
+cover: /assets/images/132de569a9b2c91ed218660eb634a4e3.jpg
 blocks:
   - type: titre
     text: Devil May Cry 3
@@ -105,14 +105,14 @@ blocks:
       un peu un classique.
   - type: galerie
     images:
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260807001013036.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260807001354743.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260807000353215.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260811192217753.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260812130106999.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260815225105423.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260815225405364.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260816182659912.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260816183834107.webp
-      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260816201543975.webp
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260807001013036.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260807001354743.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260807000353215.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260811192217753.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260812130106999.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260815225105423.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260815225405364.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260816182659912.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260816183834107.png
+      - /assets/images/DMC 3/MedalTVDevilMayCryHDCollection20260816201543975.png
 ---

@@ -17,8 +17,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 22.5
-banner: /assets/images/disco-elysium-pc-jeu-gog-com-cover (1).webp
-cover: /assets/images/MV5BMWFhNGFmZWMtMmFiMi00NDA1LWIyMmMtNjE5YjVlY2VmNDMwXkEyXkFqcGc@._V1_.webp
+banner: /assets/images/disco-elysium-pc-jeu-gog-com-cover (1).jpg
+cover: /assets/images/MV5BMWFhNGFmZWMtMmFiMi00NDA1LWIyMmMtNjE5YjVlY2VmNDMwXkEyXkFqcGc@._V1_.jpg
 blocks:
   - type: titre
     text: Disco Elysium

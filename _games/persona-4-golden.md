@@ -19,6 +19,6 @@ platform: Steam PC
 mode: Solo
 playtime: 149
 replays: 2
-banner: /assets/images/2x1_NSwitchDS_Persona4Golden.webp
+banner: /assets/images/2x1_NSwitchDS_Persona4Golden.jpg
 cover: /assets/images/UMxh8ivoTvoWEjXH0WSFsr70.avif
 ---

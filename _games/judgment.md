@@ -15,6 +15,6 @@ developer: Amusement Vision
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/capsule_616x353-4.webp
-cover: /assets/images/216afff0a92a1ddbc4a42ad21ada4b5b.webp
+banner: /assets/images/capsule_616x353-4.jpg
+cover: /assets/images/216afff0a92a1ddbc4a42ad21ada4b5b.png
 ---

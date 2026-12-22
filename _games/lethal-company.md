@@ -17,6 +17,6 @@ completion: Endless
 platform: Steam PC
 mode: Multi
 playtime: 85
-banner: /assets/images/169d3de824666e220284f0cb9375f2ce.webp
-cover: /assets/images/8abc5115c26732da5c78173c2131c8e1.webp
+banner: /assets/images/169d3de824666e220284f0cb9375f2ce.png
+cover: /assets/images/8abc5115c26732da5c78173c2131c8e1.png
 ---

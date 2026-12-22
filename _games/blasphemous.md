@@ -16,6 +16,6 @@ developer: The Game Kitchen
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/44fb606646a52a962490ae73a763ff8a.webp
-cover: /assets/images/321961ed2106ef32aa756208a68b3900.webp
+banner: /assets/images/44fb606646a52a962490ae73a763ff8a.png
+cover: /assets/images/321961ed2106ef32aa756208a68b3900.png
 ---

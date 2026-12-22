@@ -21,8 +21,8 @@ completion: Main Story
 platform: PCSX2
 mode: Solo
 playtime: 17
-banner: /assets/images/375c71349b295fbe2dcdca9206f20a06.webp
-cover: /assets/images/images-1.webp
+banner: /assets/images/375c71349b295fbe2dcdca9206f20a06.png
+cover: /assets/images/images-1.jpg
 blocks:
   - type: titre
     text: God of War (2005)
@@ -66,11 +66,11 @@ blocks:
       j'enchaine directement avec le 2 !
   - type: galerie
     images:
-      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261106004504614.webp
-      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261106012236595.webp
-      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261118231010549.webp
-      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119145329217.webp
-      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119184915613.webp
+      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261106004504614.png
+      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261106012236595.png
+      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261118231010549.png
+      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119145329217.png
+      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119184915613.png
       - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119195318882.png
-      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119195355250.webp
+      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119195355250.png
 ---

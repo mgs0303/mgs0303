@@ -21,8 +21,8 @@ completion: Main Story
 platform: PPSSPP
 mode: Solo
 playtime: 8
-banner: /assets/images/26776b344c52e0143e2dd5a03adf2662.webp
-cover: /assets/images/1f751f12b2347aeaa24c1c1184996a0d.webp
+banner: /assets/images/26776b344c52e0143e2dd5a03adf2662.png
+cover: /assets/images/1f751f12b2347aeaa24c1c1184996a0d.png
 blocks:
   - text: "God of War: Ghost of Sparta"
     type: titre
@@ -46,11 +46,11 @@ blocks:
       chronologique est 10x mieux !
     type: texte
   - images:
-      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222121026377.webp
-      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222121118332.webp
-      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222125917766.webp
-      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222155100472.webp
-      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222203411043.webp
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222121026377.png
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222121118332.png
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222125917766.png
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222155100472.png
+      - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222203411043.png
       - /assets/images/GOW GS/MedalTVPPSSPPAPSPEmulator20261222213500884.png
     type: galerie
 ---

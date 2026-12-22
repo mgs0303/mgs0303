@@ -15,6 +15,6 @@ developer: Square Enix
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/16x9_NSwitch2_FinalFantasyVIIRemakeI.webp
-cover: /assets/images/fb05fbe709c05ebb8e166293e4c91ec9.webp
+banner: /assets/images/16x9_NSwitch2_FinalFantasyVIIRemakeI.jpg
+cover: /assets/images/fb05fbe709c05ebb8e166293e4c91ec9.png
 ---

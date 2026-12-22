@@ -19,8 +19,8 @@ completion: Main + Sides
 platform: Steam
 mode: Solo
 playtime: 68.1
-banner: /assets/images/034ead906ae8e07b04f1373e6ed12667.webp
-cover: /assets/images/METAL GEAR/727d89c97ccaa39b9f2b848bdce6aca5.webp
+banner: /assets/images/034ead906ae8e07b04f1373e6ed12667.png
+cover: /assets/images/METAL GEAR/727d89c97ccaa39b9f2b848bdce6aca5.jpg
 blocks:
   - text: Metal Gear Solid V The Phantom Pain
     type: titre
@@ -133,42 +133,42 @@ blocks:
   - images:
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261106145508311.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261106145508311.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261203094101103.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261203094101103.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261206151904765.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261206151904765.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261206213828283.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261206213828283.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261211150750422.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261211150750422.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261211152656389.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261211152656389.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261211184002766.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261211184002766.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261211223333763.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261211223333763.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261212233152287.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261212233152287.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261215003739483.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261215003739483.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261216124903643.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261216124903643.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261216125149805.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261216125149805.png
       - >-
         /assets/images/MGS
-        V/MedalTVMetalGearSolidVThePhantomPain20261216155735879.webp
+        V/MedalTVMetalGearSolidVThePhantomPain20261216155735879.png
     type: galerie
 ---

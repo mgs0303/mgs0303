@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 8
-banner: /assets/images/capsule_616x353-5.webp
-cover: /assets/images/80cec9b2951e1bf14e693e66b1eac7a2.webp
+banner: /assets/images/capsule_616x353-5.jpg
+cover: /assets/images/80cec9b2951e1bf14e693e66b1eac7a2.jpg
 blocks:
   - type: titre
     text: Looking for Fael

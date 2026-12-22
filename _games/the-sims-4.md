@@ -16,6 +16,6 @@ completion: Endless
 platform: Steam PC
 mode: Solo
 playtime: 243.4
-banner: /assets/images/ea58ec98e288cb05cbfd7678c8564aa6.webp
-cover: /assets/images/aeb677b971d71e2c19ebd36fdbd839e9.webp
+banner: /assets/images/ea58ec98e288cb05cbfd7678c8564aa6.png
+cover: /assets/images/aeb677b971d71e2c19ebd36fdbd839e9.png
 ---

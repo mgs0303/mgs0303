@@ -18,6 +18,6 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 5.6
-banner: /assets/images/header (2).webp
-cover: /assets/images/coaayo.webp
+banner: /assets/images/header (2).jpg
+cover: /assets/images/coaayo.jpg
 ---

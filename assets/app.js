@@ -635,7 +635,6 @@
       </article>
       ${renderBlocks(g.blocks, '', g.slug)}${gameNav(g)}`;
     document.title = g.title + ' · La-Li-Lu-Le-Log';
-    fitFacts(); fitCover();
     // carrousel d'images : met à jour le compteur et les points quand on glisse
     app.querySelectorAll('.gal-wrap').forEach((w) => {
       const gal = w.querySelector('.gallery'); const cnt = w.querySelector('.gal-count'); const dots = w.querySelectorAll('.gal-dots i');

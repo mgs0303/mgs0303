@@ -16,6 +16,6 @@ note: 5
 completion: 100%
 platform: Steam PC
 mode: Solo
-banner: /assets/images/capsule_616x353-1.webp
-cover: /assets/images/MV5BZGMzZWMwNWItMDhjMy00NzlkLWJmOTgtOGNiZjE4YThkMDJkXkEyXkFqcGc@._V1_.webp
+banner: /assets/images/capsule_616x353-1.jpg
+cover: /assets/images/MV5BZGMzZWMwNWItMDhjMy00NzlkLWJmOTgtOGNiZjE4YThkMDJkXkEyXkFqcGc@._V1_.jpg
 ---

@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 24.2
-banner: /assets/images/883be88bb2eed5e62ec494ef362a86b8.webp
-cover: /assets/images/d56cee0a10eb9f1a7a969a0fd6937c13.webp
+banner: /assets/images/883be88bb2eed5e62ec494ef362a86b8.png
+cover: /assets/images/d56cee0a10eb9f1a7a969a0fd6937c13.jpg
 blocks:
   - type: titre
     text: Metal Gear Solid 3 Snake Eater
@@ -54,11 +54,11 @@ blocks:
       deux derniers boss avec 20hp sans munitions.
   - type: galerie
     images:
-      - /assets/images/MGS 3/Capture d'écran 2026-06-07 182654.webp
-      - /assets/images/MGS 3/Capture d'écran 2026-06-07 191125.webp
-      - /assets/images/MGS 3/Capture d'écran 2026-06-08 203956.webp
-      - /assets/images/MGS 3/Capture d'écran 2026-06-21 195120.webp
-      - /assets/images/MGS 3/Capture d'écran 2026-06-24 005011-1.webp
-      - /assets/images/MGS 3/Capture d'écran 2026-06-24 013010.webp
-      - /assets/images/MGS 3/Capture d'écran 2026-06-24 020038.webp
+      - /assets/images/MGS 3/Capture d'écran 2026-06-07 182654.png
+      - /assets/images/MGS 3/Capture d'écran 2026-06-07 191125.png
+      - /assets/images/MGS 3/Capture d'écran 2026-06-08 203956.png
+      - /assets/images/MGS 3/Capture d'écran 2026-06-21 195120.png
+      - /assets/images/MGS 3/Capture d'écran 2026-06-24 005011-1.png
+      - /assets/images/MGS 3/Capture d'écran 2026-06-24 013010.png
+      - /assets/images/MGS 3/Capture d'écran 2026-06-24 020038.png
 ---

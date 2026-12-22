@@ -17,6 +17,6 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 5.9
-banner: /assets/images/0dbff11a794a46090eea38fd6079702f.webp
-cover: /assets/images/657521cffefffb720284d2176c9164c2.webp
+banner: /assets/images/0dbff11a794a46090eea38fd6079702f.png
+cover: /assets/images/657521cffefffb720284d2176c9164c2.png
 ---
