@@ -19,6 +19,6 @@ completion: N/A
 platform: Steam PC
 mode: Multi
 playtime: 4.5
-banner: /assets/images/3f7d8519203485b86f22ad4dffec2fd4.jpg
-cover: /assets/images/8b23a7bae26326fdd277d8c89b78fc3b.png
+banner: /assets/images/3f7d8519203485b86f22ad4dffec2fd4.webp
+cover: /assets/images/8b23a7bae26326fdd277d8c89b78fc3b.webp
 ---

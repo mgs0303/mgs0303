@@ -21,7 +21,7 @@ platform: Steam PC
 mode: Solo
 playtime: 7
 banner: /assets/images/537894b69c4f299c8eb7e1b480feb8a6fbc13d4dc8f737ceee82c66ce242030a.avif
-cover: /assets/images/0e7593e02198bc7714d025e11737d824.png
+cover: /assets/images/0e7593e02198bc7714d025e11737d824.webp
 blocks:
   - type: titre
     text: The Rise of the Golden Idol

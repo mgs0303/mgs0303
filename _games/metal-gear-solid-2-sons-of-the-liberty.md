@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 24.7
-banner: /assets/images/c178cbdb5d666118dd53ce21e8299b83.png
-cover: /assets/images/6706bfb2fe357aff93949bbfd8991415.jpg
+banner: /assets/images/c178cbdb5d666118dd53ce21e8299b83.webp
+cover: /assets/images/6706bfb2fe357aff93949bbfd8991415.webp
 blocks:
   - type: titre
     text: Metal Gear Solid 2 Sons of Liberty
@@ -47,13 +47,13 @@ blocks:
       musiques pour moi c'est des jeux les plus iconiques avec juste ça !
   - type: galerie
     images:
-      - /assets/images/MGS 2/Capture d'écran 2026-05-25 174438.png
-      - /assets/images/MGS 2/Capture d'écran 2026-05-26 150628.png
-      - /assets/images/MGS 2/Capture d'écran 2026-05-29 005625.png
-      - /assets/images/MGS 2/Capture d'écran 2026-05-29 005415.png
-      - /assets/images/MGS 2/Capture d'écran 2026-05-28 233648.png
-      - /assets/images/MGS 2/Capture d'écran 2026-05-29 000418.png
-      - /assets/images/MGS 2/Capture d'écran 2026-05-25 180724.png
-      - /assets/images/MGS 2/Capture d'écran 2026-05-29 005316.png
-      - /assets/images/MGS 2/Capture d'écran 2026-05-25 182201.png
+      - /assets/images/MGS 2/Capture d'écran 2026-05-25 174438.webp
+      - /assets/images/MGS 2/Capture d'écran 2026-05-26 150628.webp
+      - /assets/images/MGS 2/Capture d'écran 2026-05-29 005625.webp
+      - /assets/images/MGS 2/Capture d'écran 2026-05-29 005415.webp
+      - /assets/images/MGS 2/Capture d'écran 2026-05-28 233648.webp
+      - /assets/images/MGS 2/Capture d'écran 2026-05-29 000418.webp
+      - /assets/images/MGS 2/Capture d'écran 2026-05-25 180724.webp
+      - /assets/images/MGS 2/Capture d'écran 2026-05-29 005316.webp
+      - /assets/images/MGS 2/Capture d'écran 2026-05-25 182201.webp
 ---

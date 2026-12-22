@@ -15,5 +15,5 @@ completion: N/A
 platform: Steam PC
 mode: Solo
 banner: /assets/images/d0268be3a717ed2ded03fa77aea451e4cb0e95045ad80da3a726439fe258eb88.avif
-cover: /assets/images/8926645de0f0c17b25e116b3355aa1c2.jpg
+cover: /assets/images/8926645de0f0c17b25e116b3355aa1c2.webp
 ---

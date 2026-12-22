@@ -19,7 +19,7 @@ platform: Yuzu
 mode: Solo
 playtime: 17.9
 banner: /assets/images/3f19d1a89dce0d486de8e79fbda8e0490eb84895e709aed64fc73436e903f625-1.avif
-cover: /assets/images/visual_sp-1.jpg
+cover: /assets/images/visual_sp-1.webp
 blocks:
   - type: titre
     text: Cupid Parasite
@@ -29,5 +29,5 @@ blocks:
       rigolé. Et je voulais faire une note pour dire que j'ai fait une route
       (deux mais j'ai pas lu la première j'ai juste fait celle de Raoul kya !)
   - type: image
-    image: /assets/images/MedalTVYuzuSwitchEmulator20260912173027206.png
+    image: /assets/images/MedalTVYuzuSwitchEmulator20260912173027206.webp
 ---

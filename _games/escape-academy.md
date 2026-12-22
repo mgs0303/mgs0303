@@ -18,6 +18,6 @@ completion: Main Story
 platform: Steam PC
 mode: Multi
 playtime: 9.8
-banner: /assets/images/capsule_616x353 (3).jpg
-cover: /assets/images/c2576c3015fc393072784bc83e499ec5.jpg
+banner: /assets/images/capsule_616x353 (3).webp
+cover: /assets/images/c2576c3015fc393072784bc83e499ec5.webp
 ---

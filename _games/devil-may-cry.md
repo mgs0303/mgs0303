@@ -19,8 +19,8 @@ note: 8
 completion: Main Story
 platform: Steam PC
 mode: Solo
-banner: /assets/images/H2x1_NSwitchDS_DevilMayCry_image1600w.jpg
-cover: /assets/images/MV5BOGZjNWUyOTMtNDcyZi00MGFmLWFmMzUtOTBhNGQ0ZDZjNjJlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg
+banner: /assets/images/H2x1_NSwitchDS_DevilMayCry_image1600w.webp
+cover: /assets/images/MV5BOGZjNWUyOTMtNDcyZi00MGFmLWFmMzUtOTBhNGQ0ZDZjNjJlXkEyXkFqcGc@._V1_FMjpg_UX1000_.webp
 blocks:
   - type: titre
     text: Devil May Cry
@@ -53,11 +53,11 @@ blocks:
       aussi pas mal.
   - type: galerie
     images:
-      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260724130034809.png
-      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260724125918877.png
-      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260729161721359.png
-      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260729165854112.png
-      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260724123050935.png
-      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260802210811054.png
-      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260802205147546.png
+      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260724130034809.webp
+      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260724125918877.webp
+      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260729161721359.webp
+      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260729165854112.webp
+      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260724123050935.webp
+      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260802210811054.webp
+      - /assets/images/DMC 1/MedalTVDevilMayCryHDCollection20260802205147546.webp
 ---

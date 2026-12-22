@@ -24,7 +24,7 @@ replay_reason: |-
   1 ère fois : en mutlijoueur
   2 ème fois : en solo pour l'histoire
 banner: /assets/images/75484f73fedd25cb830c5d93fbb3fca643a5ec0b09df2815291ead880bc7d6b1.avif
-cover: /assets/images/aa95fde574605465846574f2bf8d1b8d.jpg
+cover: /assets/images/aa95fde574605465846574f2bf8d1b8d.webp
 blocks:
   - type: titre
     text: Portal 2

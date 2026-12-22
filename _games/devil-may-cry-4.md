@@ -20,7 +20,7 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 16.1
-banner: /assets/images/devil-may-cry-4-special-edition-special-edition-pc-jeu-steam-cover.jpg
+banner: /assets/images/devil-may-cry-4-special-edition-special-edition-pc-jeu-steam-cover.webp
 cover: /assets/images/DMC4_Digital.webp
 blocks:
   - type: titre
@@ -117,33 +117,33 @@ blocks:
   - type: galerie
     images:
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260816221925423.png
+        4/MedalTVDevilMayCry4SpecialEdition20260816221925423.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260816222234844.png
+        4/MedalTVDevilMayCry4SpecialEdition20260816222234844.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260816222640702.png
+        4/MedalTVDevilMayCry4SpecialEdition20260816222640702.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260817175858882.png
+        4/MedalTVDevilMayCry4SpecialEdition20260817175858882.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260817191215219.png
+        4/MedalTVDevilMayCry4SpecialEdition20260817191215219.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260818010530669.png
+        4/MedalTVDevilMayCry4SpecialEdition20260818010530669.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260818020205954.png
+        4/MedalTVDevilMayCry4SpecialEdition20260818020205954.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260818210154686.png
+        4/MedalTVDevilMayCry4SpecialEdition20260818210154686.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260818211752490.png
+        4/MedalTVDevilMayCry4SpecialEdition20260818211752490.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260822120400872.png
+        4/MedalTVDevilMayCry4SpecialEdition20260822120400872.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260822120408036.png
+        4/MedalTVDevilMayCry4SpecialEdition20260822120408036.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260822133833841.png
+        4/MedalTVDevilMayCry4SpecialEdition20260822133833841.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260822134407157.png
+        4/MedalTVDevilMayCry4SpecialEdition20260822134407157.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260822134502612.png
+        4/MedalTVDevilMayCry4SpecialEdition20260822134502612.webp
       - /assets/images/DMC
-        4/MedalTVDevilMayCry4SpecialEdition20260822134556344.png
+        4/MedalTVDevilMayCry4SpecialEdition20260822134556344.webp
 ---

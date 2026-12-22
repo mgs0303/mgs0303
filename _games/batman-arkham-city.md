@@ -21,5 +21,5 @@ platform: Steam PC
 mode: Solo
 playtime: 28.1
 banner: /assets/images/bc90570730494cfa1ee0ab09820ac4669818b61afb6aaa26def9f4600e2706ea.avif
-cover: /assets/images/4ac4f06ae0776841dc5f49e894b04359.jpg
+cover: /assets/images/4ac4f06ae0776841dc5f49e894b04359.webp
 ---

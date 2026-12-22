@@ -16,6 +16,6 @@ developer: Grinding Gear Games
 completion: N/A
 platform: Steam PC
 mode: Multi
-banner: /assets/images/0831a0501034917175628654c50fc0bd.jpg
-cover: /assets/images/4941172f9d3d66bd3c9fb63377cf0e54.png
+banner: /assets/images/0831a0501034917175628654c50fc0bd.webp
+cover: /assets/images/4941172f9d3d66bd3c9fb63377cf0e54.webp
 ---

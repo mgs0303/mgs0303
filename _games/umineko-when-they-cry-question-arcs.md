@@ -13,6 +13,6 @@ developer: 07th Expansion
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/f22c59c65fbd5f57885ab22895cd47fb.png
-cover: /assets/images/ac18f1143b828dcffa61d6441583859e.png
+banner: /assets/images/f22c59c65fbd5f57885ab22895cd47fb.webp
+cover: /assets/images/ac18f1143b828dcffa61d6441583859e.webp
 ---

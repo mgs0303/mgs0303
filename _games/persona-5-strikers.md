@@ -17,6 +17,6 @@ developer: ATLUS
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/ecdb3c4a5a99a0bbd855758c4c3dd25a.jpg
-cover: /assets/images/31a810b7f276682519e8ef59dc27cb52.png
+banner: /assets/images/ecdb3c4a5a99a0bbd855758c4c3dd25a.webp
+cover: /assets/images/31a810b7f276682519e8ef59dc27cb52.webp
 ---

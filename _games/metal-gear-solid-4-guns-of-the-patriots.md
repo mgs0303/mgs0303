@@ -19,7 +19,7 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 29.3
-banner: /assets/images/26d1f5c69a9314ef29e950f84b78864a.png
+banner: /assets/images/26d1f5c69a9314ef29e950f84b78864a.webp
 cover: /assets/images/a634d1d7af940834c11c37d693c4784e.jpg
 blocks:
   - type: titre
@@ -53,23 +53,23 @@ blocks:
   - type: galerie
     images:
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911124140224.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911124140224.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911124854604.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911124854604.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911154018034.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911154018034.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911155722741.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911155722741.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911155825646.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911155825646.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911160116836.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911160116836.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911160650130.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911160650130.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911162935194.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911162935194.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911165804139.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911165804139.webp
       - /assets/images/MGS
-        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911173304092.png
+        4/MedalTVMETALGEARSOLID4GunsofthePatriotsMasterCollectionVersion20260911173304092.webp
 ---
