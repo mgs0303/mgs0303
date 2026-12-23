@@ -17,5 +17,6 @@ developer: Aspyr
 completion: N/A
 platform: Steam PC
 mode: Solo
+banner: /assets/images/f57f4118d742c58d15bbc36b66e341fe.png
 cover: /assets/images/Tomb Raider I-III Remastered - 2.webp
 ---
