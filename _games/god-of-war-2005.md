@@ -71,6 +71,6 @@ blocks:
       - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261118231010549.webp
       - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119145329217.webp
       - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119184915613.webp
-      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119195318882.png
+      - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119195318882.webp
       - /assets/images/GOW2005/MedalTVPCSX2PS2Emulator20261119195355250.webp
 ---
