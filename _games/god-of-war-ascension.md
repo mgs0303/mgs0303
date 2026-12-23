@@ -20,8 +20,8 @@ completion: N/A
 platform: RPCS3
 mode: Solo
 playtime: 2
-banner: /assets/images/706cc8c89430090439d0e3ea6118a8ed.webp
-cover: /assets/images/d7c0da183a116bb4792fd33df1dbb5a3.webp
+banner: /assets/images/God of War Ascension - 1.webp
+cover: /assets/images/God of War Ascension - 2.webp
 blocks:
   - text: "God of War: Ascension"
     type: titre

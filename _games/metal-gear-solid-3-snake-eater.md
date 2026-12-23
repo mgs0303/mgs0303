@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 24.2
-banner: /assets/images/883be88bb2eed5e62ec494ef362a86b8.webp
-cover: /assets/images/d56cee0a10eb9f1a7a969a0fd6937c13.webp
+banner: /assets/images/Metal Gear Solid 3 Snake Eater - 1.webp
+cover: /assets/images/Metal Gear Solid 3 Snake Eater - 2.webp
 blocks:
   - type: titre
     text: Metal Gear Solid 3 Snake Eater

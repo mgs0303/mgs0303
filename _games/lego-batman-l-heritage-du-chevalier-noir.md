@@ -18,8 +18,8 @@ completion: Main + Sides
 platform: Steam PC
 mode: Solo
 playtime: 51.9
-banner: /assets/images/lego-batman-l-heritage-du-chevalier-noir-pc-steam-cover.webp
-cover: /assets/images/e154fe98c470195b99092d884dcf71f5.webp
+banner: /assets/images/LEGO Batman L’Héritage du Chevalier Noir - 1.webp
+cover: /assets/images/LEGO Batman L’Héritage du Chevalier Noir - 2.webp
 blocks:
   - type: titre
     text: "LEGO Batman : L'Héritage du Chevalier Noir"

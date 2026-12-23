@@ -19,6 +19,6 @@ completion: Main + Sides
 platform: Steam PC
 mode: Solo
 playtime: 250.2
-banner: /assets/images/kingdom-come-deliverance-ii-pc-jeu-steam-latin-america-cover.webp
-cover: /assets/images/a22ac143a650fe3e9c9bc8497a7a2b03.webp
+banner: /assets/images/Kingdom Come Deliverance 2 - 1.webp
+cover: /assets/images/Kingdom Come Deliverance 2 - 2.webp
 ---

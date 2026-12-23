@@ -15,6 +15,6 @@ developer: Capcom
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/d4349d15881b7b3209fc7ab0b6b9b8c8.webp
-cover: /assets/images/c2ff394dad1f1ed0f430fa21102795b4.webp
+banner: /assets/images/The Great Ace Attorney Chronicles - 1.webp
+cover: /assets/images/The Great Ace Attorney Chronicles - 2.webp
 ---

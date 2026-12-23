@@ -21,8 +21,8 @@ completion: Main Story
 platform: RPCS3
 mode: Solo
 playtime: 8
-banner: /assets/images/cc004e653cc78176c82cba30329b1c68.webp
-cover: /assets/images/59cd8e4c312866a6e8fc01bb0b5f3f56.webp
+banner: /assets/images/God Of War III - 1.webp
+cover: /assets/images/God Of War III - 2.webp
 blocks:
   - text: God Of War III
     type: titre

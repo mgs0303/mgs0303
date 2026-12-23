@@ -19,6 +19,6 @@ completion: Endless
 platform: Steam PC
 mode: Solo
 playtime: 175
-banner: /assets/images/6edb01beabcaf713696bbaed10363540.webp
-cover: /assets/images/57cc9f7eeda00832e641a84f0ba77b3d.webp
+banner: /assets/images/Persona 5 The Phantom X - 1.webp
+cover: /assets/images/Persona 5 The Phantom X - 2.webp
 ---

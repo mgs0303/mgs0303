@@ -16,6 +16,6 @@ developer: The Game Kitchen
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/44fb606646a52a962490ae73a763ff8a.webp
-cover: /assets/images/321961ed2106ef32aa756208a68b3900.webp
+banner: /assets/images/Blasphemous - 1.webp
+cover: /assets/images/Blasphemous - 2.webp
 ---

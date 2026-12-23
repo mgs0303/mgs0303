@@ -21,8 +21,8 @@ completion: Main Story
 platform: PCSX2
 mode: Solo
 playtime: 17
-banner: /assets/images/d3c07b30c9af0fd249913d02a8c6ba86.webp
-cover: /assets/images/5dd99cea810bff54b39b66b08dbf03c0.webp
+banner: /assets/images/God Of War II - 1.webp
+cover: /assets/images/God Of War II - 2.webp
 blocks:
   - type: titre
     text: God Of War II

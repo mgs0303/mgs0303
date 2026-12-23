@@ -19,8 +19,8 @@ completion: Main Story
 platform: Duckstation
 mode: Solo
 playtime: 17
-banner: /assets/images/87eb9d4eaa03cf39630cf48a920d1920.webp
-cover: /assets/images/7f403e32bd9687f837715e419a9dfebe.webp
+banner: /assets/images/Metal Gear Solid (1998) - 1.webp
+cover: /assets/images/Metal Gear Solid (1998) - 2.webp
 blocks:
   - type: titre
     text: Metal Gear Solid (1998)

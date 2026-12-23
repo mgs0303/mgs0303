@@ -16,6 +16,6 @@ developer: Capcom
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/a24d57d11385a49e2598d5a6b91cd598.webp
-cover: /assets/images/fb5b3b5d234aa718062e3b4f6c826e23.webp
+banner: /assets/images/Resident Evil 2 - 1.webp
+cover: /assets/images/Resident Evil 2 - 2.webp
 ---

@@ -14,6 +14,6 @@ developer: CD PROJEKT RED
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/tw3-new-header-mobile.webp
-cover: /assets/images/2f87d717bf556321774d1b4975d2e1c1.webp
+banner: /assets/images/The Witcher 3 Wild Hunt - 1.webp
+cover: /assets/images/The Witcher 3 Wild Hunt - 2.webp
 ---

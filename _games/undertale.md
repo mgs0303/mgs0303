@@ -17,6 +17,6 @@ completion: N/A
 platform: Steam PC
 mode: Solo
 playtime: 3.6
-banner: /assets/images/capsule_616x353 (1)-4.webp
-cover: /assets/images/1a68f4f8f9bba5102b63861793900b47.webp
+banner: /assets/images/Undertale - 1.webp
+cover: /assets/images/Undertale - 2.webp
 ---

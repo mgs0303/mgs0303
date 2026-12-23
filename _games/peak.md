@@ -18,6 +18,6 @@ completion: Endless
 platform: Steam PC
 mode: Multi
 playtime: 3
-banner: /assets/images/a8be820c6b505c3096a266bdd6af3d0d.webp
-cover: /assets/images/69928c8a0e085c07a516a4614efc28cf.webp
+banner: /assets/images/PEAK - 1.webp
+cover: /assets/images/PEAK - 2.webp
 ---

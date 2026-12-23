@@ -18,6 +18,6 @@ completion: 100%
 platform: Steam PC
 mode: Solo
 playtime: 21.3
-banner: /assets/images/f664b3dbae2d23ad838c9660757b8f89.webp
-cover: /assets/images/6f4a97a92ddfbe8e84d79c8c99272583.webp
+banner: /assets/images/Higurashi Chapter 1 - 1.webp
+cover: /assets/images/Higurashi Chapter 1 - 2.webp
 ---

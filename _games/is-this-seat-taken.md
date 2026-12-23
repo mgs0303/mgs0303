@@ -18,6 +18,6 @@ completion: 100%
 platform: Steam PC
 mode: Solo
 playtime: 9.4
-banner: /assets/images/c59f00bf53569566be288a8446782bf73338ebf05e0285ed996c1b850cfb3bc0.avif
-cover: /assets/images/Key Art Vertical.webp
+banner: /assets/images/Is this seat taken - 1.avif
+cover: /assets/images/Is this seat taken - 2.webp
 ---

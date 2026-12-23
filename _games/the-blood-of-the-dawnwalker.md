@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 46
-banner: /assets/images/the-blood-of-dawnwalker-pc-steam-cover.webp
-cover: /assets/images/d669de0c87e54ee486d3c07e18c53950.webp
+banner: /assets/images/The Blood of the Dawnwalker - 1.webp
+cover: /assets/images/The Blood of the Dawnwalker - 2.webp
 blocks:
   - type: titre
     text: The blood of the dawnwalker

@@ -20,8 +20,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 12.5
-banner: /assets/images/capsule_616x353-2.webp
-cover: /assets/images/de30360a34ecc20c9d85196165b85aa2.webp
+banner: /assets/images/Devil May Cry 5 - 1.webp
+cover: /assets/images/Devil May Cry 5 - 2.webp
 blocks:
   - type: titre
     text: Devil May Cry 5

@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 24.7
-banner: /assets/images/c178cbdb5d666118dd53ce21e8299b83.webp
-cover: /assets/images/6706bfb2fe357aff93949bbfd8991415.webp
+banner: /assets/images/Metal Gear Solid 2 Sons of Liberty - 1.webp
+cover: /assets/images/Metal Gear Solid 2 Sons of Liberty - 2.webp
 blocks:
   - type: titre
     text: Metal Gear Solid 2 Sons of Liberty

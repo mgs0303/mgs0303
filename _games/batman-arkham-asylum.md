@@ -19,7 +19,6 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 21
-banner: /assets/images/8ef8f6a6208734566a44dc1418f632dc5136cce77e6b63f8524722335f98dae8
-  (1).avif
-cover: /assets/images/Batman_Arkham_Asylum40 (1).webp
+banner: /assets/images/Batman Arkham Asylum - 1.avif
+cover: /assets/images/Batman Arkham Asylum - 2.webp
 ---

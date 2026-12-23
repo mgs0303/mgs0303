@@ -16,6 +16,6 @@ developer: Brain Jar Games, Inc.
 completion: Endless
 platform: Steam PC
 mode: Solo
-banner: /assets/images/dead-as-disco-pc-steam-cover.webp
-cover: /assets/images/0f090281372fec697200d96fb32dd384.webp
+banner: /assets/images/Dead as Disco - 1.webp
+cover: /assets/images/Dead as Disco - 2.webp
 ---

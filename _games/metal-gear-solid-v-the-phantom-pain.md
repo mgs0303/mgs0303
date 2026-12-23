@@ -19,8 +19,8 @@ completion: Main + Sides
 platform: Steam
 mode: Solo
 playtime: 68.1
-banner: /assets/images/034ead906ae8e07b04f1373e6ed12667.webp
-cover: /assets/images/METAL GEAR/727d89c97ccaa39b9f2b848bdce6aca5.webp
+banner: /assets/images/Metal Gear Solid V The Phantom Pain - 1.webp
+cover: /assets/images/METAL GEAR/Metal Gear Solid V The Phantom Pain - 2.webp
 blocks:
   - text: Metal Gear Solid V The Phantom Pain
     type: titre

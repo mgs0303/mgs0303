@@ -20,6 +20,6 @@ completion: 100%
 platform: Steam PC
 mode: Solo
 playtime: 140
-banner: /assets/images/page_bg_raw-1.webp
-cover: /assets/images/01b19eb368ce3a7b9321c81d367bcbe9.webp
+banner: /assets/images/Yakuza Like a Dragon - 1.webp
+cover: /assets/images/Yakuza Like a Dragon - 2.webp
 ---

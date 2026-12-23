@@ -18,6 +18,6 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 16.4
-banner: /assets/images/capsule_616x353 (1)-2.webp
-cover: /assets/images/co2228_7_.webp
+banner: /assets/images/Detroit Become Human - 1.webp
+cover: /assets/images/Detroit Become Human - 2.webp
 ---

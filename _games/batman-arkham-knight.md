@@ -20,6 +20,6 @@ completion: Main + Sides
 platform: Steam PC
 mode: Solo
 playtime: 48.6
-banner: /assets/images/2x1_BatmanArkhamKnight.webp
-cover: /assets/images/f84188cb2659a5c8c875d7f0e9fc847c.webp
+banner: /assets/images/Batman Arkham Knight - 1.webp
+cover: /assets/images/Batman Arkham Knight - 2.webp
 ---

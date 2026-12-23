@@ -18,8 +18,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 38.6
-banner: /assets/images/capsule_616x353 (2).webp
-cover: /assets/images/5a0ad63fba93394a1f07db160174d378.webp
+banner: /assets/images/Danganronpa V3 Killing Harmony - 1.webp
+cover: /assets/images/Danganronpa V3 Killing Harmony - 2.webp
 blocks:
   - type: titre
     text: "Danganronpa V3: Killing Harmony"

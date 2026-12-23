@@ -19,6 +19,6 @@ note: 8
 completion: 100%
 platform: Steam PC
 mode: Solo
-banner: /assets/images/50f96a604dc8072584f35e9b1affcfcc2fecfd3c87c1cd0b73e352043a6db04d.avif
-cover: /assets/images/PORTRAIT/0b465a5fd2826d57713b94dc92931ed6.webp
+banner: /assets/images/Duck detective the ghost of glamping - 1.avif
+cover: /assets/images/PORTRAIT/Duck detective the ghost of glamping - 2.webp
 ---

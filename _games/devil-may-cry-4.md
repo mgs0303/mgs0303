@@ -20,8 +20,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 16.1
-banner: /assets/images/devil-may-cry-4-special-edition-special-edition-pc-jeu-steam-cover.webp
-cover: /assets/images/DMC4_Digital.webp
+banner: /assets/images/Devil May Cry 4 - 1.webp
+cover: /assets/images/Devil May Cry 4 - 2.webp
 blocks:
   - type: titre
     text: Devil May Cry 4

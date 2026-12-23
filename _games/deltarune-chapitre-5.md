@@ -17,6 +17,6 @@ note: 8
 completion: Main Story
 platform: Steam PC
 mode: Solo
-banner: /assets/images/maxresdefault.webp
-cover: /assets/images/Deltarune-Chapter-5-Switch-2-Artwork-09062026-2.webp
+banner: /assets/images/Deltarune Chapitre 5 - 1.webp
+cover: /assets/images/Deltarune Chapitre 5 - 2.webp
 ---

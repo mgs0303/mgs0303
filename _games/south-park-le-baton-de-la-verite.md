@@ -19,8 +19,8 @@ completion: Main + Sides
 platform: Steam PC
 mode: Solo
 playtime: 12
-banner: /assets/images/208e43f0e45c4c78cafadb83d2888cb6.webp
-cover: /assets/images/bfe9c84a2ab31091e06f68aaebaa556b.webp
+banner: /assets/images/South Park Le Bâton de la vérité - 1.webp
+cover: /assets/images/South Park Le Bâton de la vérité - 2.webp
 blocks:
   - text: "South Park : Le Bâton de la vérité"
     type: titre

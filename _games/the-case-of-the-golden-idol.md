@@ -20,6 +20,6 @@ completion: 100%
 platform: Steam PC
 mode: Solo
 playtime: 12
-banner: /assets/images/ce7fa8133a0d2b68064ec91f5b36baeb.webp
-cover: /assets/images/fcdb8bdeff1a0cf49a1ad6cde09a9a1b.webp
+banner: /assets/images/The case of the golden idol - 1.webp
+cover: /assets/images/The case of the golden idol - 2.webp
 ---

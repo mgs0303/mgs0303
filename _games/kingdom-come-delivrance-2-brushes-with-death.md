@@ -16,6 +16,6 @@ note: 7
 completion: 100%
 platform: Steam PC
 mode: Solo
-banner: /assets/images/kingdom-come-deliverance-ii-brushes-with-death-pc-jeu-steam-europe-us-canada-cover.webp
-cover: /assets/images/168597_Kingdom_Come_Deliverance_II_-_Brushes_with_Death.webp
+banner: /assets/images/Kingdom Come Deliverance 2 Brushes with Death - 1.webp
+cover: /assets/images/Kingdom Come Deliverance 2 Brushes with Death - 2.webp
 ---

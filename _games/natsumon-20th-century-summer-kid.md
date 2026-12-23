@@ -17,8 +17,8 @@ completion: Main + Sides
 platform: Steam PC
 mode: Solo
 playtime: 38
-banner: /assets/images/2x1_NSwitchDS_NatsuMon20thCenturySummerKid.webp
-cover: /assets/images/072bfe02457474b5dbdba5807c648d98.webp
+banner: /assets/images/Natsumon 20th Century Summer Kid - 1.webp
+cover: /assets/images/Natsumon 20th Century Summer Kid - 2.webp
 blocks:
   - type: titre
     text: "Natsumon: 20th Century Summer Kid"

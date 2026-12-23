@@ -16,6 +16,6 @@ developer: ATLUS
 completion: N/A
 platform: Duckstation
 mode: Solo
-banner: /assets/images/48e770a9e95213cab24019b4604c3dca.webp
-cover: /assets/images/a5e04401a23d7d496388bbad2b77a24c.webp
+banner: /assets/images/Persona 2 Eternal Punishment - 1.webp
+cover: /assets/images/Persona 2 Eternal Punishment - 2.webp
 ---

@@ -19,8 +19,8 @@ completion: 100%
 platform: Steam PC
 mode: Solo
 playtime: 8.2
-banner: /assets/images/capsule_616x353 (6).webp
-cover: /assets/images/a8bd545a31be19b890bfbcdcc5e71446.webp
+banner: /assets/images/Tangle Tower - 1.webp
+cover: /assets/images/Tangle Tower - 2.webp
 blocks:
   - type: titre
     text: Tangle Tower

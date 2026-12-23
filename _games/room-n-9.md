@@ -16,6 +16,6 @@ note: 8
 completion: 100%
 platform: Steam PC
 mode: Solo
-banner: /assets/images/room-no.-9-blerdy-otome-review.webp
-cover: /assets/images/rn9_cover_9.webp
+banner: /assets/images/ROOM N.9 - 1.webp
+cover: /assets/images/ROOM N.9 - 2.webp
 ---

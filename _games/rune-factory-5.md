@@ -16,6 +16,6 @@ completion: N/A
 platform: Steam PC
 mode: Solo
 playtime: 4.9
-banner: /assets/images/b176db2b18a990225fc98f7bf9a7d29a3a0598ea67a67662a091319159e5689c.avif
-cover: /assets/images/147fa9fd575e44ce05142166e50803e7.webp
+banner: /assets/images/Rune Factory 5 - 1.avif
+cover: /assets/images/Rune Factory 5 - 2.webp
 ---

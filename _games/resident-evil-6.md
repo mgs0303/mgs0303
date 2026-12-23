@@ -17,6 +17,6 @@ developer: Capcom
 completion: N/A
 platform: Steam PC
 mode: Multi
-banner: /assets/images/858ef8fd9d185bd286f55b413cd08c61.webp
-cover: /assets/images/resident-evil-6-724659.8.webp
+banner: /assets/images/Resident Evil 6 - 1.webp
+cover: /assets/images/Resident Evil 6 - 2.webp
 ---

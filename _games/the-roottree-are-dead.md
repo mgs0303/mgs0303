@@ -17,6 +17,6 @@ completion: Main + Sides
 platform: Steam PC
 mode: Solo
 playtime: 14.6
-banner: /assets/images/capsule_616x353 (7).webp
-cover: /assets/images/e6a1dc94c907706cd000f6e4ebdac785.webp
+banner: /assets/images/The Roottree are Dead - 1.webp
+cover: /assets/images/The Roottree are Dead - 2.webp
 ---

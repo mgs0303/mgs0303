@@ -21,8 +21,8 @@ completion: Main Story
 platform: PPSSPP
 mode: Solo
 playtime: 8
-banner: /assets/images/26776b344c52e0143e2dd5a03adf2662.webp
-cover: /assets/images/1f751f12b2347aeaa24c1c1184996a0d.webp
+banner: /assets/images/God of War Ghost of Sparta - 1.webp
+cover: /assets/images/God of War Ghost of Sparta - 2.webp
 blocks:
   - text: "God of War: Ghost of Sparta"
     type: titre

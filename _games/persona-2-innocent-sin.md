@@ -19,8 +19,8 @@ completion: Main Story
 platform: PPSSPP
 mode: Solo
 playtime: 37
-banner: /assets/images/e7c11dd78b19492def81a736e98949cd.webp
-cover: /assets/images/f755dd975394a5ff693434070f8f8376.webp
+banner: /assets/images/Persona 2 Innocent Sin - 1.webp
+cover: /assets/images/Persona 2 Innocent Sin - 2.webp
 blocks:
   - text: Persona 2 Innocent Sin
     type: titre

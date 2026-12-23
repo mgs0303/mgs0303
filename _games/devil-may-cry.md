@@ -19,8 +19,8 @@ note: 8
 completion: Main Story
 platform: Steam PC
 mode: Solo
-banner: /assets/images/H2x1_NSwitchDS_DevilMayCry_image1600w.webp
-cover: /assets/images/MV5BOGZjNWUyOTMtNDcyZi00MGFmLWFmMzUtOTBhNGQ0ZDZjNjJlXkEyXkFqcGc@._V1_FMjpg_UX1000_.webp
+banner: /assets/images/Devil May Cry - 1.webp
+cover: /assets/images/Devil May Cry - 2.webp
 blocks:
   - type: titre
     text: Devil May Cry

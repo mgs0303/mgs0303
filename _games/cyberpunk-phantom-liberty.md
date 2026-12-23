@@ -17,6 +17,6 @@ note: 6
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/cyberpunk-2077-phantom-liberty-pc-gog-com-cover (1).webp
-cover: /assets/images/EGS_Cyberpunk2077PhantomLiberty_CDPROJEKTRED_DLC_S2_1200x1600-3acec02a8b11a2c50ba8dd3cb217f1c6-1.webp
+banner: /assets/images/Cyberpunk Phantom Liberty - 1.webp
+cover: /assets/images/Cyberpunk Phantom Liberty - 2.webp
 ---

@@ -17,6 +17,6 @@ developer: Eleven Puzzles
 completion: N/A
 platform: Steam PC
 mode: Multi
-banner: /assets/images/capsule_616x353 (5).webp
-cover: /assets/images/parallelexperiment-android.webp
+banner: /assets/images/Parallel Experiment - 1.webp
+cover: /assets/images/Parallel Experiment - 2.webp
 ---

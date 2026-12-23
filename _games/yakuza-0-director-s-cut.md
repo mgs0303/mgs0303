@@ -18,6 +18,6 @@ completion: N/A
 platform: Steam PC
 mode: Solo
 playtime: 28.2
-banner: /assets/images/f04900cc4c462988be6128aa10b39211.webp
-cover: /assets/images/01430ed8ef15ef59611ff5d1d6b3e196.webp
+banner: /assets/images/Yakuza 0 Director’s Cut - 1.webp
+cover: /assets/images/Yakuza 0 Director’s Cut - 2.webp
 ---

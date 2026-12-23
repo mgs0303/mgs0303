@@ -18,6 +18,6 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 8.4
-banner: /assets/images/capsule_616x353 (1)-3.webp
-cover: /assets/images/3aee025c3f52c0c1524536a350819cd5.webp
+banner: /assets/images/Librarian Tidy up the arcane library ! - 1.webp
+cover: /assets/images/Librarian Tidy up the arcane library ! - 2.webp
 ---

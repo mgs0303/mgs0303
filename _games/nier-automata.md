@@ -17,6 +17,6 @@ developer: PlatinumGames
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/caf3e011d9ae245e6c23f32d6feea6b9.webp
-cover: /assets/images/41c802b0b752604098aeec136963a9ab.webp
+banner: /assets/images/NieR Automata - 1.webp
+cover: /assets/images/NieR Automata - 2.webp
 ---

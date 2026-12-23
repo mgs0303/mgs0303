@@ -18,6 +18,6 @@ completion: Main + Sides
 platform: Steam PC
 mode: Solo
 playtime: 14.2
-banner: /assets/images/ae553236db36bc626edd70114848b3d6c18a849d.avif
-cover: /assets/images/cea71214b78cf283b143a19630a9d784274b5ceb728ab1d0.avif
+banner: /assets/images/InKonbini - 1.avif
+cover: /assets/images/InKonbini - 2.avif
 ---

@@ -15,6 +15,6 @@ note: 7
 completion: 100%
 platform: Steam PC
 mode: Multi
-banner: /assets/images/apps.64356.14259717923151794.77893e85-8582-4fa0-b549-7adad63be72e.webp
-cover: /assets/images/escape-academy-1nekz.webp
+banner: /assets/images/Escape Academy L’île anti-évasion - 1.webp
+cover: /assets/images/Escape Academy L’île anti-évasion - 2.webp
 ---

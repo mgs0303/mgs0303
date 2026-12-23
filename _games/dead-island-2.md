@@ -20,8 +20,8 @@ completion: Main Story
 platform: Steam PC
 mode: Multi
 playtime: 19.1
-banner: /assets/images/page_bg_raw.png
-cover: /assets/images/apps.53931.13545593110318572.fd333505-0282-4b2a-8fb5-fc673cd7a3dc.webp
+banner: /assets/images/Dead Island 2 - 1.png
+cover: /assets/images/Dead Island 2 - 2.webp
 blocks:
   - type: titre
     text: Dead Island 2

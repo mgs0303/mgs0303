@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 21
-banner: /assets/images/cc54fe31c99a26fc0e3cda495306402c.webp
-cover: /assets/images/0e389ec6972ea32999fbbf4fe01ac954.webp
+banner: /assets/images/Metal Gear Solid Peace Walker - 1.webp
+cover: /assets/images/Metal Gear Solid Peace Walker - 2.webp
 blocks:
   - type: titre
     text: Metal Gear Solid Peace Walker

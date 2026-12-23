@@ -15,6 +15,6 @@ completion: N/A
 platform: Steam PC
 mode: Solo
 playtime: 1.1
-banner: /assets/images/capsule_616x353-7.webp
-cover: /assets/images/Ten_Trials_of_Babel.webp
+banner: /assets/images/Ten Trials of Babel The Doppelganger Maze - 1.webp
+cover: /assets/images/Ten Trials of Babel The Doppelganger Maze - 2.webp
 ---

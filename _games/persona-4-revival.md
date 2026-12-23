@@ -15,6 +15,6 @@ developer: ATLUS
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/3c7420c7043193eb3abf53e776ca40ab.webp
-cover: /assets/images/328ea6d1fe96bc4f7848f6d9aff7c706.webp
+banner: /assets/images/Persona 4 Revival - 1.webp
+cover: /assets/images/Persona 4 Revival - 2.webp
 ---

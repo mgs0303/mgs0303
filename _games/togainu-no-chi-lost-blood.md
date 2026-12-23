@@ -17,6 +17,6 @@ completion: 100%
 platform: Steam PC
 mode: Solo
 playtime: 21.3
-banner: /assets/images/capsule_616x353 (8).webp
-cover: /assets/images/togainu_no_chi_lost_blood_cover.webp
+banner: /assets/images/Togainu no Chi - Lost Blood - 1.webp
+cover: /assets/images/Togainu no Chi - Lost Blood - 2.webp
 ---

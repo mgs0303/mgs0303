@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 29.3
-banner: /assets/images/26d1f5c69a9314ef29e950f84b78864a.webp
-cover: /assets/images/a634d1d7af940834c11c37d693c4784e.jpg
+banner: /assets/images/Metal Gear Solid 4 Guns of the Patriots - 1.webp
+cover: /assets/images/Metal Gear Solid 4 Guns of the Patriots - 2.jpg
 blocks:
   - type: titre
     text: Metal Gear Solid 4 Guns of the Patriots

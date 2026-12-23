@@ -16,6 +16,6 @@ note: 9
 completion: 100%
 platform: Steam PC
 mode: Solo
-banner: /assets/images/capsule_616x353-3.webp
-cover: /assets/images/apps.25668.14529786763402446.333e44b3-4ba9-4cd7-877b-294388ed48fa.webp
+banner: /assets/images/Kingdom Come Deliverance 2 Legacy of the Forge - 1.webp
+cover: /assets/images/Kingdom Come Deliverance 2 Legacy of the Forge - 2.webp
 ---

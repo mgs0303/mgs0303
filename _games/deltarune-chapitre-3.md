@@ -17,6 +17,6 @@ note: 9
 completion: Main Story
 platform: Steam PC
 mode: Solo
-banner: /assets/images/f9284df86baabf0d5c80f2910ee888cb.webp
-cover: /assets/images/34.webp
+banner: /assets/images/Deltarune Chapitre 3 - 1.webp
+cover: /assets/images/Deltarune Chapitre 3 - 2.webp
 ---

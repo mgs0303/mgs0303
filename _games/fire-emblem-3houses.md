@@ -17,6 +17,6 @@ note: 8
 completion: N/A
 platform: Yuzu
 mode: Solo
-banner: /assets/images/c499fdc86779ca95e61daed1f94288a245d196360d278138e56d44097d1a3878.avif
-cover: /assets/images/849460026d42c840faab34d4d3b9fc33.webp
+banner: /assets/images/Fire Emblem 3Houses - 1.avif
+cover: /assets/images/Fire Emblem 3Houses - 2.webp
 ---
