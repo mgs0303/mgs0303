@@ -126,7 +126,7 @@
   // miniatures dans les listes ; l'image complète reste utilisée sur les fiches
   const img = (src, cls, alt) => {
     if (!src) return '';
-    const mini = /^\/?assets\/images\//.test(src) && /^($|pc-img)/.test(cls);
+    const mini = /^\/?assets\/images\//.test(src) && /^($|pc-img|banner)/.test(cls);
     const url = mini ? src.replace('assets/images/', 'assets/thumbs/') + '.webp' : src;
     return `<img class="${cls}" src="${esc(path(url))}"${mini ? ` data-full="${esc(path(src))}"` : ''} alt="${esc(alt || '')}" loading="lazy">`;
   };
