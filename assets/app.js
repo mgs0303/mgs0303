@@ -123,7 +123,18 @@
     const iso = e.dataset.iso; const dt = new Date(iso + 'T00:00:00');
     e.textContent = window.innerWidth <= 720 && !isNaN(dt) ? dt.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: '2-digit' }) : fmtDate(iso);
   });
-  const img = (src, cls, alt) => (src ? `<img class="${cls}" src="${esc(path(src))}" alt="${esc(alt || '')}" loading="lazy">` : '');
+  // miniatures dans les listes ; l'image complète reste utilisée sur les fiches
+  const img = (src, cls, alt) => {
+    if (!src) return '';
+    const mini = /^\/?assets\/images\//.test(src) && /^($|pc-img)/.test(cls);
+    const url = mini ? src.replace('assets/images/', 'assets/thumbs/') + '.webp' : src;
+    return `<img class="${cls}" src="${esc(path(url))}"${mini ? ` data-full="${esc(path(src))}"` : ''} alt="${esc(alt || '')}" loading="lazy">`;
+  };
+  // miniature absente : on reprend l'image complète
+  document.addEventListener('error', (e) => {
+    const im = e.target;
+    if (im && im.dataset && im.dataset.full) { const full = im.dataset.full; delete im.dataset.full; im.src = full; }
+  }, true);
   const badge = (status) => `<span class="badge" style="--c:${color(status)}">${esc(status || 'Sans statut')}</span>`;
   const progressBar = (g) => `<div class="progress" style="--c:${color(g.status)}"><span class="pct">${pct(g)} %</span><div class="bar"><i style="width:${pct(g)}%"></i></div></div>`;
 
