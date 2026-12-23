@@ -2425,3 +2425,5 @@ html body .obj-pgrid .obj-wide:not(#_){display:block;width:100%;text-decoration:
 /* pas de flou quand une fenêtre de jeu est ouverte */
 html.modal-lock *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.modal-lock .sheet{background:rgb(12,22,40)!important}
+/* cases de la fiche : pas de flou, pour éviter la bande au survol */
+.game .facts .f{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
