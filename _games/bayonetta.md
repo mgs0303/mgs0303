@@ -16,6 +16,6 @@ developer: PlatinumGames
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/Bayonetta - 1.jpg
+banner: /assets/images/Bayonetta - 1.webp
 cover: /assets/images/Bayonetta - 2.webp
 ---

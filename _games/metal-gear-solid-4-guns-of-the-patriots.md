@@ -20,7 +20,7 @@ platform: Steam PC
 mode: Solo
 playtime: 29.3
 banner: /assets/images/Metal Gear Solid 4 Guns of the Patriots - 1.webp
-cover: /assets/images/Metal Gear Solid 4 Guns of the Patriots - 2.jpg
+cover: /assets/images/Metal Gear Solid 4 Guns of the Patriots - 2.webp
 blocks:
   - type: titre
     text: Metal Gear Solid 4 Guns of the Patriots
