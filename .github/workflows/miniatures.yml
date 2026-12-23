@@ -35,19 +35,17 @@ jobs:
           # 1. copies légères dans assets/thumbs ; les originaux ne sont jamais modifiés
           voulues = set()
           for f in Path('assets/images').rglob('*'):
-              if f.suffix.lower() not in ('.webp', '.jpg', '.jpeg', '.png'):
+              if f.suffix.lower() not in ('.webp', '.jpg', '.jpeg', '.png', '.avif'):
                   continue
               mini = Path('assets/thumbs') / (str(f.relative_to('assets/images')) + '.webp')
               voulues.add(mini)
-              if mini.exists():
-                  continue
               try:
                   img = ImageOps.exif_transpose(Image.open(f))
                   if img.mode not in ('RGB', 'RGBA'):
                       img = img.convert('RGBA')
-                  img.thumbnail((900, 900), Image.LANCZOS)
+                  img.thumbnail((600, 750), Image.LANCZOS)
                   mini.parent.mkdir(parents=True, exist_ok=True)
-                  img.save(mini, 'WEBP', quality=90, method=6, icc_profile=img.info.get('icc_profile'))
+                  img.save(mini, 'WEBP', quality=85, method=6, icc_profile=img.info.get('icc_profile'))
               except Exception as e:
                   print('ignoré :', f, e)
           for vieux in Path('assets/thumbs').rglob('*.webp'):
