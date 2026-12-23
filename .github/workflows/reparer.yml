@@ -1,0 +1,56 @@
+# À placer dans : .github/workflows/reparer.yml
+name: Réparer les liens d'images
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['_games/**', '_objectifs/**', 'profile.md']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: reparer
+
+jobs:
+  reparer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rediriger les anciens noms vers les fichiers .webp
+        run: |
+          python3 - <<'PY'
+          import re, glob, os
+          motif = re.compile(r'/?assets/images/(?:[^\n"\[\]]|\n +(?!-)(?=\S))*?\.(?:png|jpe?g)(?![\w.])', re.I)
+          def chemin(p):
+              return re.sub(r'\s*\n\s*', ' ', p).lstrip('/')
+          def corriger(m):
+              ancien = m.group(0)
+              neuf = ancien.rsplit('.', 1)[0] + '.webp'
+              if not os.path.exists(chemin(ancien)) and os.path.exists(chemin(neuf)):
+                  print('réparé :', chemin(ancien))
+                  return neuf
+              return ancien
+          for f in glob.glob('_games/*.md') + glob.glob('_objectifs/*.md') + ['profile.md']:
+              if os.path.exists(f):
+                  avant = open(f, encoding='utf-8').read()
+                  apres = motif.sub(corriger, avant)
+                  if apres != avant:
+                      open(f, 'w', encoding='utf-8').write(apres)
+          PY
+      - name: Enregistrer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Liens d'images réparés"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
