@@ -1,0 +1,94 @@
+# À placer dans : .github/workflows/miniatures.yml
+name: Miniatures
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['assets/images/**']
+  workflow_run:
+    workflows: ['Images en WebP']
+    types: [completed]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: miniatures
+
+jobs:
+  miniatures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install pillow
+      - name: Créer les miniatures et les brancher sur le site
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          from PIL import Image, ImageOps
+
+          # 1. copies légères dans assets/thumbs ; les originaux ne sont jamais modifiés
+          voulues = set()
+          for f in Path('assets/images').rglob('*'):
+              if f.suffix.lower() not in ('.webp', '.jpg', '.jpeg', '.png'):
+                  continue
+              mini = Path('assets/thumbs') / (str(f.relative_to('assets/images')) + '.webp')
+              voulues.add(mini)
+              if mini.exists():
+                  continue
+              try:
+                  img = ImageOps.exif_transpose(Image.open(f))
+                  if img.mode not in ('RGB', 'RGBA'):
+                      img = img.convert('RGBA')
+                  img.thumbnail((900, 900), Image.LANCZOS)
+                  mini.parent.mkdir(parents=True, exist_ok=True)
+                  img.save(mini, 'WEBP', quality=90, method=6, icc_profile=img.info.get('icc_profile'))
+              except Exception as e:
+                  print('ignoré :', f, e)
+          for vieux in Path('assets/thumbs').rglob('*.webp'):
+              if vieux not in voulues:
+                  vieux.unlink()
+
+          # 2. les listes utilisent les miniatures (une seule fois)
+          app = Path('assets/app.js')
+          js = app.read_text(encoding='utf-8')
+          if 'assets/thumbs/' not in js:
+              ancienne = re.search(r"^  const img = \(src, cls, alt\) => .*$", js, re.M)
+              if not ancienne:
+                  raise SystemExit('Ligne introuvable dans app.js : rien n’a été modifié')
+              nouvelle = """  // miniatures dans les listes ; l'image complète reste utilisée sur les fiches
+            const img = (src, cls, alt) => {
+              if (!src) return '';
+              const mini = /^\\/?assets\\/images\\//.test(src) && /^($|pc-img)/.test(cls);
+              const url = mini ? src.replace('assets/images/', 'assets/thumbs/') + '.webp' : src;
+              return `<img class="${cls}" src="${esc(path(url))}"${mini ? ` data-full="${esc(path(src))}"` : ''} alt="${esc(alt || '')}" loading="lazy">`;
+            };
+            // miniature absente : on reprend l'image complète
+            document.addEventListener('error', (e) => {
+              const im = e.target;
+              if (im && im.dataset && im.dataset.full) { const full = im.dataset.full; delete im.dataset.full; im.src = full; }
+            }, true);"""
+              app.write_text(js[:ancienne.start()] + nouvelle + js[ancienne.end():], encoding='utf-8')
+              page = Path('index.html')
+              html = page.read_text(encoding='utf-8')
+              html = re.sub(r'(assets/app\.js\?v=)(\d+)', lambda m: m[1] + str(int(m[2]) + 1), html)
+              page.write_text(html, encoding='utf-8')
+          PY
+          node --check assets/app.js
+      - name: Enregistrer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Miniatures"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
