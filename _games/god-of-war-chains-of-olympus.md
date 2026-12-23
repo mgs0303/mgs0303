@@ -20,8 +20,8 @@ completion: Main Story
 platform: PPSSPP
 mode: Solo
 playtime: 5.3
-banner: /assets/images/God Of War Chains of Olympus - 1.webp.png
-cover: /assets/images/God Of War Chains of Olympus - 2.webp.png
+banner: /assets/images/God Of War Chains of Olympus - 1.webp.webp
+cover: /assets/images/God Of War Chains of Olympus - 2.webp.webp
 blocks:
   - text: God of War Chains of Olympus
     type: titre
@@ -35,5 +35,10 @@ blocks:
     type: texte
   - images:
       - /assets/images/GOW COO/MedalTVPPSSPPAPSPEmulator20261223135530998.webp
+      - /assets/images/GOW COO/MedalTVPPSSPPAPSPEmulator20261223142405209.webp
+      - /assets/images/GOW COO/MedalTVPPSSPPAPSPEmulator20261223150328909.webp
+      - /assets/images/GOW COO/MedalTVPPSSPPAPSPEmulator20261223170931137.webp
+      - /assets/images/GOW COO/MedalTVPPSSPPAPSPEmulator20261223190344127.webp
+      - /assets/images/GOW COO/MedalTVPPSSPPAPSPEmulator20261223192518460.webp
     type: galerie
 ---
