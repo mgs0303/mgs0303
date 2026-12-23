@@ -1,0 +1,81 @@
+# À placer dans : .github/workflows/renommer.yml  (lancement à la main uniquement)
+name: Renommer les jaquettes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  renommer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - name: Renommer et mettre à jour les liens
+        run: |
+          python - <<'PY'
+          import glob, re, os, subprocess, yaml
+          from pathlib import Path
+
+          def propre(titre):
+              t = str(titre).replace("'", '’')
+              t = re.sub(r'[\\/:*?"<>|#%\[\]{}]+', ' ', t)
+              return re.sub(r'\s+', ' ', t).strip(' .')
+
+          plan, pris = {}, set()
+          for fiche in sorted(glob.glob('_games/*.md')):
+              d = yaml.safe_load(open(fiche, encoding='utf-8').read().split('\n---')[0]) or {}
+              for cle, num in (('banner', 1), ('cover', 2)):   # les captures ne sont pas touchées
+                  val = d.get(cle)
+                  if not val or not str(val).lstrip('/').startswith('assets/images/'):
+                      continue
+                  ancien = Path(str(val).lstrip('/'))
+                  if str(ancien) in plan or not ancien.exists():
+                      continue
+                  nom = f"{propre(d.get('title'))} - {num}"
+                  neuf = ancien.with_name(nom + ancien.suffix)
+                  if neuf == ancien:
+                      continue
+                  i = 2
+                  while neuf.exists() or str(neuf).lower() in pris:
+                      neuf = ancien.with_name(f'{nom} ({i}){ancien.suffix}')
+                      i += 1
+                  pris.add(str(neuf).lower())
+                  plan[str(ancien)] = str(neuf)
+
+          textes = [f for f in subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+                    if f.endswith(('.md', '.json', '.html', '.js', '.css', '.yml'))
+                    and not f.startswith('.github')]
+          contenus = {f: open(f, encoding='utf-8', errors='surrogateescape').read() for f in textes}
+
+          for ancien, neuf in plan.items():
+              os.rename(ancien, neuf)
+              # un long chemin peut être coupé sur deux lignes dans une fiche
+              motif = re.compile(r'\s+'.join(map(re.escape, ancien.split(' '))))
+              for f in contenus:
+                  contenus[f] = motif.sub(lambda m: neuf, contenus[f])
+              mini = lambda p: 'assets/thumbs/' + p[len('assets/images/'):] + '.webp'
+              if os.path.exists(mini(ancien)):
+                  os.makedirs(os.path.dirname(mini(neuf)), exist_ok=True)
+                  os.rename(mini(ancien), mini(neuf))
+              print(ancien, ' -> ', neuf)
+
+          for f, texte in contenus.items():
+              open(f, 'w', encoding='utf-8', errors='surrogateescape').write(texte)
+          print(len(plan), 'image(s) renommée(s)')
+          PY
+      - name: Enregistrer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Renommage des bannières et jaquettes"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
