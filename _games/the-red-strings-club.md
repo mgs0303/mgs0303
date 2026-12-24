@@ -11,9 +11,10 @@ genre:
   - Narratif
   - Aventure
   - Indépendant
+hide_series: false
 publisher: Deconstructeam
 developer: Deconstructeam
-note: 8
+note: 7
 completion: Main + Sides
 platform: Steam PC
 mode: Solo
