@@ -1,7 +1,7 @@
 ---
 title: Persona 2 Eternal Punishment
 status: Partie en cours
-progress: 2
+progress: 15
 start_date: 2026-12-21
 no_start_date: false
 no_end_date: true
