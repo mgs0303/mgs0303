@@ -1,7 +1,6 @@
 ---
 title: Path of Exile 2
-status: Partie en cours
-progress: 2
+status: Endless
 start_date: 2026-12-20
 no_start_date: false
 no_end_date: true
@@ -13,7 +12,7 @@ genre:
 hide_series: false
 publisher: Grinding Gear Games
 developer: Grinding Gear Games
-completion: N/A
+completion: Endless
 platform: Steam PC
 mode: Multi
 banner: /assets/images/Path of Exile 2 - 1.webp
