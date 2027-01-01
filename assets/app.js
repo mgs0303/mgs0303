@@ -164,7 +164,8 @@
   function prow(g, kind, extra) {
     const genres = toList(g.genre).slice(0, 2), plat = toList(g.platform).slice(0, 2).join(', ');
     // « Derniers complétés » : pas de tags de genre (plateforme seule)
-    const l2 = `${kind === 'done' ? '' : genres.map((t) => `<span class="pr-tag">${esc(t)}</span>`).join('')}${plat ? `<span class="pr-plat">${esc(plat)}</span>` : ''}`;
+    // Par statut : genres seulement (ni plateforme ni date de sortie)
+    const l2 = `${kind === 'done' ? '' : genres.map((t) => `<span class="pr-tag">${esc(t)}</span>`).join('')}${plat && kind !== 'st' ? `<span class="pr-plat">${esc(plat)}</span>` : ''}`;
     let l3 = '', l2x = l2;
     if (kind === 'done') {
       // Derniers complétés : « Plateforme · date de fin » sur une ligne, la note dessous
@@ -173,10 +174,10 @@
       l3 = hasNote(g) ? `<span class="pr-note">${esc(noteText(g))} / 10</span>` : '';
     }
     if (kind === 'done') { /* déjà fait */ } else if (pct(g) > 0) l3 = `<span class="pr-n">${pct(g)} %</span><span class="pr-bar"><i style="width:${pct(g)}%"></i></span>`;
-    else l3 = `<span class="pr-date">${g.release_year ? `Sortie ${esc(g.release_year)}` : ''}</span>`;
+    else l3 = kind === 'st' ? '' : `<span class="pr-date">${g.release_year ? `Sortie ${esc(g.release_year)}` : ''}</span>`;
     return `<button class="prow prow-${kind}${extra ? ' prow-extra' : ''}${(g.cover || g.banner) ? '' : ' noart'}" data-open="${esc(g.slug)}">
       <span class="pr-img">${img(g.cover || g.banner, '', g.title)}</span>
-      <span class="pr-txt"><span class="pr-title">${esc(g.title)}</span><span class="pr-l2">${l2x}</span><span class="pr-l3">${l3}</span></span></button>`;
+      <span class="pr-txt"><span class="pr-title">${esc(g.title)}</span><span class="pr-l2">${l2x}</span>${l3 ? `<span class="pr-l3">${l3}</span>` : ''}</span></button>`;
   }
   // liste de lignes : 4 visibles, le reste derrière un bouton « Voir plus » (en bas à droite)
   const plistHtml = (list, kind) => `<div class="plist collapsed">${list.map((g, i) => prow(g, kind, i >= 4)).join('')}</div>${list.length > 4 ? '<div class="more-row"><button type="button" class="more-btn" data-more>Voir plus</button></div>' : ''}`;

@@ -2551,3 +2551,11 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   html body .prow-done .pr-l2 .pr-date:not(#_){flex:none}
   html body .prow-done .pr-l2 .pr-sep:not(#_){flex:none;opacity:.6}
 }
+
+/* v336 : téléphone, Par statut : lignes compactes (titre + genres + progression), texte centré à côté de la jaquette, sans plateforme ni date */
+@media (max-width:720px){
+  html body .prow.prow-st:not(#_){align-items:center}
+  html body .prow-st .pr-img:not(#_){align-self:center}
+  html body .prow-st .pr-txt:not(#_){justify-content:center;gap:7px;padding:0;align-self:center}
+  html body .prow-st .pr-title:not(#_){-webkit-line-clamp:2}
+}
