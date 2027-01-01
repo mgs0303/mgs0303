@@ -177,7 +177,7 @@
     else l3 = kind === 'st' ? (plat ? `<span class="pr-plat">${esc(plat)}</span>` : '') : `<span class="pr-date">${g.release_year ? `Sortie ${esc(g.release_year)}` : ''}</span>`;
     return `<button class="prow prow-${kind}${extra ? ' prow-extra' : ''}${(g.cover || g.banner) ? '' : ' noart'}" data-open="${esc(g.slug)}">
       <span class="pr-img">${img(g.cover || g.banner, '', g.title)}</span>
-      <span class="pr-txt"><span class="pr-title">${esc(g.title)}</span><span class="pr-l2">${l2x}</span>${kind === 'st' && pct(g) > 0 && plat ? `<span class="pr-mid">${esc(plat)}</span>` : ''}${l3 ? `<span class="pr-l3">${l3}</span>` : ''}</span></button>`;
+      <span class="pr-txt"><span class="pr-title">${esc(g.title)}</span><span class="pr-l2">${l2x}</span>${l3 ? `<span class="pr-l3">${l3}</span>` : ''}</span></button>`;
   }
   // liste de lignes : 4 visibles, le reste derrière un bouton « Voir plus » (en bas à droite)
   const plistHtml = (list, kind) => `<div class="plist collapsed">${list.map((g, i) => prow(g, kind, i >= 4)).join('')}</div>${list.length > 4 ? '<div class="more-row"><button type="button" class="more-btn" data-more>Voir plus</button></div>' : ''}`;
@@ -295,16 +295,7 @@
     });
   }
   window.addEventListener('resize', () => requestAnimationFrame(fitFacts));
-  // téléphone, Par statut : la plateforme n'apparaît au milieu que si le titre tient sur UNE ligne (sinon pas la place)
-  function markOneLine() {
-    document.querySelectorAll('.prow-st .pr-mid').forEach((m) => {
-      const row = m.closest('.prow'), t = row && row.querySelector('.pr-title');
-      if (!t) return;
-      const lh = parseFloat(getComputedStyle(t).lineHeight) || 20;
-      row.classList.toggle('one-line', t.scrollHeight < lh * 1.5);
-    });
-  }
-  new MutationObserver(() => { initLoop(); tintCards(); requestAnimationFrame(syncCar); requestAnimationFrame(fitFacts); requestAnimationFrame(markOneLine); }).observe(app, { childList: true, subtree: true });
+  new MutationObserver(() => { initLoop(); tintCards(); requestAnimationFrame(syncCar); requestAnimationFrame(fitFacts); }).observe(app, { childList: true, subtree: true });
   window.addEventListener('resize', syncCar);
   const hasAvis = (g) => Array.isArray(g.blocks) && g.blocks.some((b) => (b.type || b._block) === 'texte' && String(b.text || '').trim());
   const AVIS_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>';

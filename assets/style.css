@@ -2588,3 +2588,9 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
 @media (max-width:720px){
   html body .prow-st.one-line .pr-mid:not(#_){display:block;margin:auto 0;font-size:.8rem;color:var(--muted)}
 }
+
+/* v343 : téléphone, Par statut : plus de plateforme sous les genres ; la barre de progression (ou la plateforme quand il n'y a pas de progression) au milieu de l'espace restant */
+.pr-mid{display:none!important}
+@media (max-width:720px){
+  html body .prow-st .pr-l3:not(#_){margin:auto 0}
+}
