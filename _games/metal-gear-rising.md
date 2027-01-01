@@ -18,5 +18,5 @@ completion: N/A
 platform: Steam PC
 mode: Solo
 banner: /assets/images/Metal Gear Rising.webp
-cover: /assets/images/d940ee47ee04431e015f97d1f70aae88.png
+cover: /assets/images/d940ee47ee04431e015f97d1f70aae88.webp
 ---

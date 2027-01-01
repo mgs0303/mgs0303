@@ -19,8 +19,8 @@ completion: Main Story
 platform: Steam PC
 mode: Solo
 playtime: 11.4
-banner: /assets/images/0fe6b10b7be94e868cb069ff7d3a808d.png
-cover: /assets/images/994d9a8db3074d715f89a685361d90aa.jpg
+banner: /assets/images/0fe6b10b7be94e868cb069ff7d3a808d.webp
+cover: /assets/images/994d9a8db3074d715f89a685361d90aa.webp
 blocks:
   - text: Resident Evil (2002)
     type: titre
@@ -54,10 +54,10 @@ blocks:
       aussi!
     type: texte
   - images:
-      - /assets/images/MedalTVResidentEvilBiohazard20261228134353875.png
-      - /assets/images/MedalTVResidentEvilBiohazard20261228154900035.png
-      - /assets/images/MedalTVResidentEvilBiohazard20261230133949335.png
-      - /assets/images/MedalTVResidentEvilBiohazard20261230134146742.png
+      - /assets/images/MedalTVResidentEvilBiohazard20261228134353875.webp
+      - /assets/images/MedalTVResidentEvilBiohazard20261228154900035.webp
+      - /assets/images/MedalTVResidentEvilBiohazard20261230133949335.webp
+      - /assets/images/MedalTVResidentEvilBiohazard20261230134146742.webp
       - /assets/images/MedalTVResidentEvilBiohazard20261230134154903.png
       - /assets/images/MedalTVResidentEvilBiohazard20261231225753915.png
       - /assets/images/MedalTVResidentEvilBiohazard20270101012731018.png
