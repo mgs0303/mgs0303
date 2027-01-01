@@ -2492,3 +2492,9 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   .gcard .gc-bar{flex:1;min-width:30px;height:5px;border-radius:99px;background:rgba(120,165,255,.22);overflow:hidden}
   .gcard .gc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7bbac9,#b9ccff)}
 }
+
+/* v329 : téléphone, « Par statut » : « Voir plus » plus décollé de la dernière ligne, moins de vide en bas du panneau */
+@media (max-width:720px){
+  html body .more-row:not(#_){margin-top:18px}
+  html body section.statut .group:last-child:not(#_){margin-bottom:0}
+}
