@@ -174,7 +174,7 @@
       l3 = hasNote(g) ? `<span class="pr-note">${esc(noteText(g))} / 10</span>` : '';
     }
     if (kind === 'done') { /* déjà fait */ } else if (pct(g) > 0) l3 = `<span class="pr-n">${pct(g)} %</span><span class="pr-bar"><i style="width:${pct(g)}%"></i></span>`;
-    else l3 = kind === 'st' ? '' : `<span class="pr-date">${g.release_year ? `Sortie ${esc(g.release_year)}` : ''}</span>`;
+    else l3 = kind === 'st' ? (plat ? `<span class="pr-plat">${esc(plat)}</span>` : '') : `<span class="pr-date">${g.release_year ? `Sortie ${esc(g.release_year)}` : ''}</span>`;
     return `<button class="prow prow-${kind}${extra ? ' prow-extra' : ''}${(g.cover || g.banner) ? '' : ' noart'}" data-open="${esc(g.slug)}">
       <span class="pr-img">${img(g.cover || g.banner, '', g.title)}</span>
       <span class="pr-txt"><span class="pr-title">${esc(g.title)}</span><span class="pr-l2">${l2x}</span>${l3 ? `<span class="pr-l3">${l3}</span>` : ''}</span></button>`;
