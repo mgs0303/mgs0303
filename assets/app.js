@@ -392,7 +392,7 @@
     const phoneHome = window.innerWidth <= 720;
     if (doneAll.length) {
       html += phoneHome
-        ? `<section><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div>${plistHtml(doneAll.slice(0, 4), 'done')}</section>`
+        ? `<section class="wish"><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div>${plistHtml(doneAll.slice(0, 4), 'done')}</section>`
         : `<section class="wish"><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div><div class="pgrid">${doneAll.slice(0, 6).map((g) => pcard(g, 'note')).join('')}</div></section>`;
     }
     if (envies.length) html += phoneHome ? `<section class="wish"><div class="sec-head"><h2>Mes envies</h2><span class="count">${envies.length}</span></div><div class="pwall">${envies.map((g) => gcard(g, false)).join('')}</div></section>` : section('Mes envies', envies, false, false, false, true);

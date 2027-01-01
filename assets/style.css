@@ -2498,3 +2498,11 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   html body .more-row:not(#_){margin-top:18px}
   html body section.statut .group:last-child:not(#_){margin-bottom:0}
 }
+
+/* v330 : téléphone : « Voir tout » / « Voir plus » comme le bouton « Tous » ; tags et note des lignes comme ceux de « Derniers avis » */
+@media (max-width:720px){
+  html body .sec-head .see-all:not(#_),html body .more-btn:not(#_){background:rgba(120,165,255,.17)!important;border:1px solid rgba(150,185,255,.22)!important;color:#b9cfed!important;font-weight:400!important;box-shadow:0 1px 4px rgba(80,160,185,.1)!important}
+  html body .more-btn:not(#_){padding:6px 16px;font-size:.9rem}
+  html body .prow .pr-tag:not(#_){background:rgba(120,165,255,.17);border:1px solid rgba(150,185,255,.4);color:#8fc3ec}
+  html body .prow .pr-note:not(#_){background:rgba(120,165,255,.17);border:1px solid rgba(150,185,255,.4);color:#8fc3ec;font-weight:700}
+}
