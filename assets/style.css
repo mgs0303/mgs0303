@@ -2506,3 +2506,27 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   html body .prow .pr-tag:not(#_){background:rgba(120,165,255,.17);border:1px solid rgba(150,185,255,.4);color:#8fc3ec}
   html body .prow .pr-note:not(#_){background:rgba(120,165,255,.17);border:1px solid rgba(150,185,255,.4);color:#8fc3ec;font-weight:700}
 }
+
+/* v331 : téléphone, Derniers avis : les 3 cartes exactement de la même taille, sans vide (titre et tags sur une ligne, avis coupé à 4 lignes) */
+@media (max-width:720px){
+  html body .lastrev .lr-list .lr-card:not(#_){align-items:stretch}
+  html body .lastrev .lr-card .lr-body:not(#_){gap:10px;justify-content:flex-start}
+  html body .lastrev .lr-card .lr-top:not(#_){align-items:baseline;gap:10px;min-width:0}
+  html body .lastrev .lr-card .lr-title:not(#_){min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .lastrev .lr-card .lr-score:not(#_){flex:none}
+  html body .lastrev .lr-card .lr-meta:not(#_){flex-wrap:nowrap;overflow:hidden;gap:6px}
+  html body .lastrev .lr-card .lr-meta span:not(#_){flex:none;white-space:nowrap;font-size:.72rem;padding:2px 9px}
+  html body .lastrev .lr-card .lr-ex:not(#_){-webkit-line-clamp:4;min-height:calc(4 * 1.5em);line-height:1.5}
+  html body .lastrev .lr-card .lr-more:not(#_){margin-top:auto}
+}
+
+/* v332 : téléphone : fenêtre d'un jeu plus large (on ne voit plus les bords de la page derrière) ; les 7 réactions sur une seule ligne */
+@media (max-width:720px){
+  html body .modal:not(#_){padding:8px 4px}
+  html body .modal .sheet:not(#_){width:100%;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  html body .content .reactions:not(#_){flex-wrap:wrap;gap:8px 5px}
+  html body .content .reactions .rx-lbl:not(#_){flex:0 0 100%}
+  html body .content .reactions .rx:not(#_){flex:1 1 0;min-width:0;justify-content:center;gap:3px;padding:6px 2px}
+  html body .content .reactions .rx-e:not(#_){font-size:1.1rem}
+  html body .content .reactions .rx-n:not(#_){font-size:.78rem}
+}
