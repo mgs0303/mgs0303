@@ -153,6 +153,20 @@
         ${mode === 'bar' ? `<div class="pc-prog"><span class="pc-n">${pc} %</span><div class="pc-bar"><i style="width:${pc}%"></i></div></div>` : ''}`}</div>
     </button>`;
   }
+  // téléphone : ligne « petite jaquette à gauche + titre + 2 lignes d'infos » (accueil : Derniers complétés, Par statut)
+  function prow(g, kind, extra) {
+    const genres = toList(g.genre).slice(0, 2), plat = toList(g.platform).slice(0, 2).join(', ');
+    const l2 = `${genres.map((t) => `<span class="pr-tag">${esc(t)}</span>`).join('')}${plat ? `<span class="pr-plat">${esc(plat)}</span>` : ''}`;
+    let l3 = '';
+    if (kind === 'done') l3 = `${hasNote(g) ? `<span class="pr-note">${esc(noteText(g))} / 10</span>` : ''}${g.end_date ? `<span class="pr-date">Fini le ${dtSpan(g.end_date)}</span>` : ''}`;
+    else if (pct(g) > 0) l3 = `<span class="pr-n">${pct(g)} %</span><span class="pr-bar"><i style="width:${pct(g)}%"></i></span>`;
+    else l3 = `<span class="pr-date">${g.release_year ? `Sortie ${esc(g.release_year)}` : ''}</span>`;
+    return `<button class="prow${extra ? ' prow-extra' : ''}${(g.cover || g.banner) ? '' : ' noart'}" data-open="${esc(g.slug)}">
+      <span class="pr-img">${img(g.cover || g.banner, '', g.title)}</span>
+      <span class="pr-txt"><span class="pr-title">${esc(g.title)}</span><span class="pr-l2">${l2}</span><span class="pr-l3">${l3}</span></span></button>`;
+  }
+  // liste de lignes : 4 visibles, le reste derrière un bouton « Voir plus » (en bas à droite)
+  const plistHtml = (list, kind) => `<div class="plist collapsed">${list.map((g, i) => prow(g, kind, i >= 4)).join('')}</div>${list.length > 4 ? '<div class="more-row"><button type="button" class="more-btn" data-more>Voir plus</button></div>' : ''}`;
   // jeux dont le dégradé doit être forcé en bleu (couleur de l'image mal détectée) : ajouter le nom du fichier du jeu (slug)
   // jeux sans aucun dégradé sur leur carte (ex. bannière logo sur fond noir)
   const GRAD_NONE = ['undertale'];
@@ -360,7 +374,7 @@
     const phoneHome = window.innerWidth <= 720;
     if (doneAll.length) {
       html += phoneHome
-        ? carSec('Derniers complétés', doneAll.slice(0, 6), 'note', doneAll.length, '<a class="see-all" href="#/avis" data-allavis>Voir tout ›</a>')
+        ? `<section><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div>${plistHtml(doneAll.slice(0, 6), 'done')}</section>`
         : `<section class="wish"><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div><div class="pgrid">${doneAll.slice(0, 6).map((g) => pcard(g, 'note')).join('')}</div></section>`;
     }
     if (envies.length) html += phoneHome ? carSec('Mes envies', envies, 'none', envies.length) : section('Mes envies', envies, false, false, false, true);
@@ -372,7 +386,7 @@
     const groups = shown.map((st) => {
       const list = of(st).sort((a, b) => a.title.localeCompare(b.title));
       return `<div class="group"><div class="sec-head">${badge(st)}<span class="count">${list.length}</span></div>
-        <div class="grid small">${list.map((g) => card(g, false)).join('')}</div></div>`;
+        ${phoneHome ? plistHtml(list, 'st') : `<div class="grid small">${list.map((g) => card(g, false)).join('')}</div>`}</div>`;
     }).join('');
     const empty = groups ? '' : `<p class="empty">${homeStatus === 'Tous' ? 'Aucun jeu dans ces statuts pour l\'instant.' : 'Aucun jeu avec ce statut pour l\'instant.'}</p>`;
     const chips = ['Tous', ...tabs].map((st) => {
@@ -1136,6 +1150,13 @@
         else if (opt.dataset.dd === 'note') { const o = NOTE_OPTS.find((x) => x.v === v) || NOTE_OPTS[0]; avisMin = o.min; avisMax = o.max; avisExpanded = false; renderAvis(); }
         else { if (w === 'genre') avisGenre = v; if (w === 'year') avisYear = v; avisExpanded = false; renderAvis(); }
       });
+      return;
+    }
+    const mb = e.target.closest('[data-more]');
+    if (mb) {
+      const pl = mb.closest('.more-row').previousElementSibling;
+      const open = pl.classList.toggle('collapsed') === false;
+      mb.textContent = open ? 'Voir moins' : 'Voir plus';
       return;
     }
     const osr = e.target.closest('[data-oseries]');
