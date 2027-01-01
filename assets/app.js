@@ -295,7 +295,18 @@
     });
   }
   window.addEventListener('resize', () => requestAnimationFrame(fitFacts));
-  new MutationObserver(() => { initLoop(); tintCards(); requestAnimationFrame(syncCar); requestAnimationFrame(fitFacts); }).observe(app, { childList: true, subtree: true });
+  // téléphone : le titre d'un avis (bloc « titre ») est réduit juste assez pour tenir sur UNE seule ligne
+  function fitReviewTitles() {
+    if (window.innerWidth > 720) return;
+    document.querySelectorAll('.content h2').forEach((h) => {
+      h.style.fontSize = '';
+      let fs = parseFloat(getComputedStyle(h).fontSize);
+      const one = () => h.scrollHeight <= parseFloat(getComputedStyle(h).lineHeight || fs * 1.2) * 1.4;
+      let n = 0;
+      while (!one() && fs > 15 && n++ < 40) { fs -= 1; h.style.fontSize = fs + 'px'; }
+    });
+  }
+  new MutationObserver(() => { initLoop(); tintCards(); requestAnimationFrame(syncCar); requestAnimationFrame(fitFacts); requestAnimationFrame(fitReviewTitles); }).observe(app, { childList: true, subtree: true });
   window.addEventListener('resize', syncCar);
   const hasAvis = (g) => Array.isArray(g.blocks) && g.blocks.some((b) => (b.type || b._block) === 'texte' && String(b.text || '').trim());
   const AVIS_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>';
