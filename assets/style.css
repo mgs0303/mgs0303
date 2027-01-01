@@ -2582,3 +2582,9 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   html body .prow-st .pr-txt:not(#_){align-self:stretch}
   html body .prow-st .pr-l3:not(#_){margin-top:auto}
 }
+
+/* v342 : téléphone, Par statut : titre sur une ligne → la plateforme au milieu, entre les genres et la barre */
+.pr-mid{display:none}
+@media (max-width:720px){
+  html body .prow-st.one-line .pr-mid:not(#_){display:block;margin:auto 0;font-size:.8rem;color:var(--muted)}
+}
