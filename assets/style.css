@@ -2530,3 +2530,12 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   html body .content .reactions .rx-e:not(#_){font-size:1.1rem}
   html body .content .reactions .rx-n:not(#_){font-size:.78rem}
 }
+
+/* v333 : téléphone : jaquettes des lignes à leur vraie forme (plus étirées en hauteur), un peu plus grandes ; fenêtre d'un jeu : marges moyennes, plus aérée */
+@media (max-width:720px){
+  html body .prow .pr-img:not(#_){align-self:flex-start;width:76px;height:auto;aspect-ratio:2/3}
+  html body .prow:not(#_){gap:14px;padding:10px}
+  html body .modal:not(#_){padding:22px 12px}
+  html body .modal .sheet:not(#_){max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px)}
+  html body .modal .sheet .inner:not(#_){padding-left:22px;padding-right:22px}
+}

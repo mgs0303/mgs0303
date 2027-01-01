@@ -163,7 +163,8 @@
   // téléphone : ligne « petite jaquette à gauche + titre + 2 lignes d'infos » (accueil : Derniers complétés, Par statut)
   function prow(g, kind, extra) {
     const genres = toList(g.genre).slice(0, 2), plat = toList(g.platform).slice(0, 2).join(', ');
-    const l2 = `${genres.map((t) => `<span class="pr-tag">${esc(t)}</span>`).join('')}${plat ? `<span class="pr-plat">${esc(plat)}</span>` : ''}`;
+    // « Derniers complétés » : pas de tags de genre (plateforme seule)
+    const l2 = `${kind === 'done' ? '' : genres.map((t) => `<span class="pr-tag">${esc(t)}</span>`).join('')}${plat ? `<span class="pr-plat">${esc(plat)}</span>` : ''}`;
     let l3 = '';
     if (kind === 'done') l3 = `${hasNote(g) ? `<span class="pr-note">${esc(noteText(g))} / 10</span>` : ''}${g.end_date ? `<span class="pr-date">Fini le ${dtSpan(g.end_date)}</span>` : ''}`;
     else if (pct(g) > 0) l3 = `<span class="pr-n">${pct(g)} %</span><span class="pr-bar"><i style="width:${pct(g)}%"></i></span>`;
