@@ -2570,3 +2570,9 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
 @media (max-width:720px){
   html body .prow-done .pr-title:not(#_),html body .prow-st .pr-title:not(#_){min-height:calc(2 * 1.2em);display:-webkit-box}
 }
+
+/* v339 : téléphone, lignes de l'accueil : pas de « 0 % », titre un peu plus bas, infos juste sous le titre (plus de gros espace) */
+@media (max-width:720px){
+  html body .prow-done .pr-title:not(#_),html body .prow-st .pr-title:not(#_){min-height:0}
+  html body .prow-done .pr-txt:not(#_),html body .prow-st .pr-txt:not(#_){gap:6px;margin-top:4px}
+}
