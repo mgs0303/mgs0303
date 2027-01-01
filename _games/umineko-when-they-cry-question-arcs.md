@@ -1,6 +1,6 @@
 ---
 title: Umineko When They Cry - Question Arcs
-status: Priorité backlog
+status: Pause
 no_start_date: true
 no_end_date: true
 release_year: 2007
