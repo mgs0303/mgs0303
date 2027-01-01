@@ -2469,3 +2469,9 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   :is(#app,body) section .grid.carousel .pcard:not(#_){flex:0 0 62%!important;aspect-ratio:2/3!important;height:auto!important;min-height:0!important}
   :is(#app,body) section .grid.carousel .pcard .pc-img:not(#_){object-fit:cover!important}
 }
+
+/* v326 : téléphone, carrousels : une carte centrée, les voisines dépassent des deux côtés */
+@media (max-width:720px){
+  :is(#app,body) section .grid.carousel:not(#_){margin-left:0!important;margin-right:0!important;padding-left:var(--padc,14px)!important;padding-right:var(--padc,14px)!important;scroll-padding-left:var(--padc,14px)!important;scroll-padding-right:var(--padc,14px)!important}
+  :is(#app,body) section .grid.carousel .pcard:not(#_){flex:0 0 56vw!important;scroll-snap-align:center!important}
+}

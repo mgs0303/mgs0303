@@ -229,7 +229,17 @@
     });
   }
   function setW(c) { const k = +c.dataset.n; return c.children[k].offsetLeft - c.children[0].offsetLeft; }
+  // téléphone : une carte est centrée, les voisines dépassent des deux côtés
+  function centerCars() {
+    document.querySelectorAll('.car-wrap .carousel, .grid.carousel').forEach((c) => {
+      if (c.dataset.loop) return;
+      const f = c.firstElementChild;
+      if (window.innerWidth > 720 || !f || !c.clientWidth) { c.style.removeProperty('--padc'); return; }
+      c.style.setProperty('--padc', Math.max(0, (c.clientWidth - f.getBoundingClientRect().width) / 2) + 'px');
+    });
+  }
   function initLoop() {
+    centerCars();
     document.querySelectorAll('.car-wrap .carousel:not([data-loop])').forEach((c) => {
       const items = [...c.children], n = items.length;
       if (n < 4 || !c.clientWidth) return;
