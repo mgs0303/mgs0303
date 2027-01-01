@@ -2539,3 +2539,15 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   html body .modal .sheet:not(#_){max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px)}
   html body .modal .sheet .inner:not(#_){padding-left:22px;padding-right:22px}
 }
+
+/* v335 : téléphone, Derniers complétés : toutes les lignes de la même hauteur, texte centré à côté de la jaquette ; « Plateforme · date » sur une ligne, note dessous */
+@media (max-width:720px){
+  html body .prow.prow-done:not(#_){align-items:center}
+  html body .prow-done .pr-img:not(#_){align-self:center}
+  html body .prow-done .pr-txt:not(#_){justify-content:center;gap:7px;padding:0;align-self:center}
+  html body .prow-done .pr-title:not(#_){-webkit-line-clamp:2}
+  html body .prow-done .pr-l2:not(#_){flex-wrap:nowrap;white-space:nowrap;gap:7px;overflow:hidden}
+  html body .prow-done .pr-l2 .pr-plat:not(#_){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  html body .prow-done .pr-l2 .pr-date:not(#_){flex:none}
+  html body .prow-done .pr-l2 .pr-sep:not(#_){flex:none;opacity:.6}
+}
