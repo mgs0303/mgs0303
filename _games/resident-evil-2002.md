@@ -58,10 +58,10 @@ blocks:
       - /assets/images/MedalTVResidentEvilBiohazard20261228154900035.webp
       - /assets/images/MedalTVResidentEvilBiohazard20261230133949335.webp
       - /assets/images/MedalTVResidentEvilBiohazard20261230134146742.webp
-      - /assets/images/MedalTVResidentEvilBiohazard20261230134154903.png
-      - /assets/images/MedalTVResidentEvilBiohazard20261231225753915.png
-      - /assets/images/MedalTVResidentEvilBiohazard20270101012731018.png
-      - /assets/images/MedalTVResidentEvilBiohazard20270101173600391.png
-      - /assets/images/MedalTVResidentEvilBiohazard20270101173645669.png
+      - /assets/images/MedalTVResidentEvilBiohazard20261230134154903.webp
+      - /assets/images/MedalTVResidentEvilBiohazard20261231225753915.webp
+      - /assets/images/MedalTVResidentEvilBiohazard20270101012731018.webp
+      - /assets/images/MedalTVResidentEvilBiohazard20270101173600391.webp
+      - /assets/images/MedalTVResidentEvilBiohazard20270101173645669.webp
     type: galerie
 ---
