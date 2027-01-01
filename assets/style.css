@@ -2475,3 +2475,20 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   :is(#app,body) section .grid.carousel:not(#_){margin-left:0!important;margin-right:0!important;padding-left:var(--padc,14px)!important;padding-right:var(--padc,14px)!important;scroll-padding-left:var(--padc,14px)!important;scroll-padding-right:var(--padc,14px)!important}
   :is(#app,body) section .grid.carousel .pcard:not(#_){flex:0 0 56vw!important;scroll-snap-align:center!important}
 }
+
+/* v327 : téléphone, accueil : Jeux du moment = grille de 2, Mes envies = mur de 3 jaquettes (titre sur une seule ligne, coupé par « … ») */
+.pduo,.pwall{display:none}
+@media (max-width:720px){
+  .pduo,.pwall{display:grid;gap:12px 10px}
+  .pduo{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:4px}
+  .pwall{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding-top:4px}
+  html body .gcard:not(#_){display:flex;flex-direction:column;gap:7px;min-width:0;padding:0;border:0;background:none;box-shadow:none;text-align:left;cursor:pointer;color:var(--text);font:inherit}
+  .gcard .gc-img{display:block;width:100%;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(123,186,201,.5);box-sizing:border-box}
+  .gcard .gc-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .gcard .gc-title{display:block;min-width:0;font-weight:800;font-size:.92rem;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pwall .gc-title{font-size:.78rem}
+  .gcard .gc-prog{display:flex;align-items:center;gap:8px;font-size:.8rem}
+  .gcard .gc-n{font-weight:800;color:#fff}
+  .gcard .gc-bar{flex:1;min-width:30px;height:5px;border-radius:99px;background:rgba(120,165,255,.22);overflow:hidden}
+  .gcard .gc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7bbac9,#b9ccff)}
+}

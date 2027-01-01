@@ -153,6 +153,13 @@
         ${mode === 'bar' ? `<div class="pc-prog"><span class="pc-n">${pc} %</span><div class="pc-bar"><i style="width:${pc}%"></i></div></div>` : ''}`}</div>
     </button>`;
   }
+  // téléphone : jaquette portrait + titre sur UNE ligne dessous (+ progression) — « Jeux du moment » (grille de 2) et « Mes envies » (mur de 3)
+  function gcard(g, withBar) {
+    const pc = pct(g);
+    return `<button class="gcard${(g.cover || g.banner) ? '' : ' noart'}" data-open="${esc(g.slug)}">
+      <span class="gc-img">${img(g.cover || g.banner, '', g.title)}</span>
+      <span class="gc-title">${esc(g.title)}</span>${withBar ? `<span class="gc-prog"><span class="gc-n">${pc} %</span><span class="gc-bar"><i style="width:${pc}%"></i></span></span>` : ''}</button>`;
+  }
   // téléphone : ligne « petite jaquette à gauche + titre + 2 lignes d'infos » (accueil : Derniers complétés, Par statut)
   function prow(g, kind, extra) {
     const genres = toList(g.genre).slice(0, 2), plat = toList(g.platform).slice(0, 2).join(', ');
@@ -374,20 +381,21 @@
     if (!games.length) { app.innerHTML = '<p class="empty">Aucun jeu pour l\'instant. Ajoute le premier depuis l\'admin.</p>'; return; }
     const of = (s) => games.filter((g) => g.status === s);
     let html = heroHtml();
-    html += section('Jeux du moment', of('Partie en cours').sort(byStartDesc), true, false, true);
+    const nowList = of('Partie en cours').sort(byStartDesc);
+    html += (window.innerWidth <= 720 && nowList.length)
+      ? `<section><div class="sec-head"><h2>Jeux du moment</h2><span class="count">${nowList.length}</span></div><div class="pduo">${nowList.map((g) => gcard(g, true)).join('')}</div></section>`
+      : section('Jeux du moment', nowList, true, false, true);
     html += lastReview();
     const doneAll = of('Complété').sort(byEndDesc);
     const envies = of('Priorité backlog').sort((a, b) => a.title.localeCompare(b.title));
-    // téléphone : ces deux blocs sont des carrousels (comme « Jeux du moment ») ; PC : grilles inchangées
-    const carSec = (title, list, mode, countN, more) => `<section><div class="sec-head"><h2>${esc(title)}</h2><span class="count">${countN}</span>${more || ''}</div>
-      ${list.length > 1 ? '<div class="car-wrap" data-start="1">' : ''}<div class="grid carousel">${list.map((g) => pcard(g, mode)).join('')}</div>${list.length > 1 ? '<button type="button" class="car-btn prev" data-car="-1" aria-label="Précédent">‹</button><button type="button" class="car-btn next" data-car="1" aria-label="Suivant">›</button></div>' : ''}${list.length > 1 ? `<div class="dots" aria-hidden="true">${list.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>` : ''}</section>`;
+    // téléphone : « Jeux du moment » = grille de 2, « Mes envies » = mur de 3 jaquettes ; PC : inchangé
     const phoneHome = window.innerWidth <= 720;
     if (doneAll.length) {
       html += phoneHome
         ? `<section><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div>${plistHtml(doneAll.slice(0, 4), 'done')}</section>`
         : `<section class="wish"><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div><div class="pgrid">${doneAll.slice(0, 6).map((g) => pcard(g, 'note')).join('')}</div></section>`;
     }
-    if (envies.length) html += phoneHome ? carSec('Mes envies', envies, 'none', envies.length) : section('Mes envies', envies, false, false, false, true);
+    if (envies.length) html += phoneHome ? `<section><div class="sec-head"><h2>Mes envies</h2><span class="count">${envies.length}</span></div><div class="pwall">${envies.map((g) => gcard(g, false)).join('')}</div></section>` : section('Mes envies', envies, false, false, false, true);
 
     const tabs = ['En attente de sortie', 'Accès Anticipé', 'Demo', 'Relancé', 'Pause'];
     if (of('Pas lancé').length) tabs.unshift('Pas lancé');
