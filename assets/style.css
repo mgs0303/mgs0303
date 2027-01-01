@@ -2576,3 +2576,9 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   html body .prow-done .pr-title:not(#_),html body .prow-st .pr-title:not(#_){min-height:0}
   html body .prow-done .pr-txt:not(#_),html body .prow-st .pr-txt:not(#_){gap:6px;margin-top:4px}
 }
+
+/* v340 : téléphone, Par statut : la barre de progression en bas, alignée sur le bas de la jaquette */
+@media (max-width:720px){
+  html body .prow-st .pr-txt:not(#_){align-self:stretch}
+  html body .prow-st .pr-l3:not(#_){margin-top:auto}
+}
