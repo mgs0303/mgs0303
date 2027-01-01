@@ -504,7 +504,6 @@
     const finished = g.status === 'Complété' || g.status === 'Dropped';
     const genreTxt = esc([...toList(g.genre), ...toList(g.subgenre)].join(' / '));
     const nl = [], nr = [];
-    if (!full) nl.push(['Genre', genreTxt], ['Série', esc(seriesOf(g))]);
     if (full) { add('Genre', genreTxt, 'genre'); add('Série', esc(seriesOf(g)), 'genre serie');
       const pub = String(g.publisher || '').trim(), dev = String(g.developer || '').trim();
       if (pub && dev && pub.toLowerCase() === dev.toLowerCase()) add('Éditeur / Dév.', esc(pub));
@@ -513,8 +512,9 @@
       add('Année', esc(g.release_year)); }
     else {
       const pub = String(g.publisher || '').trim(), dev = String(g.developer || '').trim();
-      nl.push(['Année', esc(g.release_year)], ['Plateforme', esc(toList(g.platform).join(', '))], ['Mode', esc(g.mode)]);
-      if (pub && dev && pub.toLowerCase() === dev.toLowerCase()) nl.push(['Éditeur / Dév.', esc(pub)]); else nl.push(['Éditeur', esc(g.publisher)], ['Développeur', esc(g.developer)]);
+      // ordre de la fenêtre d'un jeu : Genre, Série, Année, Dév / Éditeur, Note, Completion, Plateforme, Mode, Début, Fin, puis Temps de jeu
+      nl.push(['Genre', genreTxt], ['Série', esc(seriesOf(g))], ['Année', esc(g.release_year)]);
+      if (pub && dev && pub.toLowerCase() === dev.toLowerCase()) nl.push(['Éditeur / Dév.', esc(pub)]); else nl.push(['Développeur', esc(g.developer)], ['Éditeur', esc(g.publisher)]);
     }
     if (full) { add('Mode', esc(g.mode)); add('Plateforme', esc(toList(g.platform).join(', '))); }
 
@@ -539,17 +539,15 @@
       add('Completion', cTxt, 'wide2' + (!dEnd ? ' short' : ''), 'R'); // pas de date de fin : la tuile a la largeur de « Début »
       add('Temps de jeu', hrs, 'wide2' + (!dEnd ? ' short' : ''), 'R'); // sans date de fin : même largeur que Début / Completion (rallongée automatiquement si le texte ne tient pas)
     } else {
-      nr.push(['Temps de jeu', hrs], ['Note', noteV], ['Completion', c ? `${COMPLETION_ICONS[c] || ''} ${esc(c)}` : ''], ['Début', dStart], ['Fin', dEnd]);
+      nl.push(['Note', noteV], ['Completion', c ? `${COMPLETION_ICONS[c] || ''} ${esc(c)}` : ''], ['Plateforme', esc(toList(g.platform).join(', '))], ['Mode', esc(g.mode)], ['Début', dStart], ['Fin', dEnd], ['Temps de jeu', hrs]);
     }
     const n = Number(g.replays);
     if (n > 0 && full) add('Rejoué', `${n} fois`, String(g.replay_reason || '').trim() ? 'rj' : '');
     if (!full) {
-      if (n > 0) nr.push(['Rejoué', `${n} fois`]);
-      if (String(g.replay_reason || '').trim()) nr.push(['Raison du rejeu', esc(g.replay_reason)]);
-      const lf = nl.filter((x) => x[1]), rg = nr.filter((x) => x[1]);
-      while (lf.length > rg.length + 1) rg.unshift(lf.pop());
-      if (lf.length && rg.length && lf[lf.length - 1][0] === 'Éditeur' && rg[0][0] === 'Développeur') { if (lf.length - 1 >= rg.length + 1) rg.unshift(lf.pop()); else lf.push(rg.shift()); }
-      for (let k = 0; k < Math.max(lf.length, rg.length); k++) { if (lf[k]) add(lf[k][0], lf[k][1], 'cl'); if (rg[k]) add(rg[k][0], rg[k][1], 'cr'); }
+      if (n > 0) nl.push(['Rejoué', `${n} fois`]);
+      if (String(g.replay_reason || '').trim()) nl.push(['Raison du rejeu', esc(g.replay_reason)]);
+      // une seule suite dans l'ordre voulu, rangée 2 par 2 (colonne gauche / droite sur PC)
+      nl.filter((x) => x[1]).forEach((x, k) => add(x[0], x[1], k % 2 ? 'cr' : 'cl'));
     }
     if (full) {
       const items = L.map((x) => x.replace(' genre"', '"')); // tout est recalculé ci-dessous
