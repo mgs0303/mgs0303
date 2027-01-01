@@ -2597,6 +2597,6 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
 
 /* v344 : téléphone, Par statut : la barre de progression (ou la plateforme) juste sous les genres, comme sur le dessin */
 @media (max-width:720px){
-  html body .prow-st .pr-l3:not(#_){margin:-3px 0 0}
+  html body .prow-st .pr-l3:not(#_){margin:7px 0 0}
   html body .prow-st .pr-txt:not(#_){gap:7px}
 }
