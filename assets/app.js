@@ -311,7 +311,7 @@
         </div></a>`;
     };
     const title = list.length > 1 ? '<span class="lr-t-pc">Derniers avis</span><span class="lr-t-tel">Dernier avis</span>' : 'Dernier avis';
-    return `<section class="lastrev"><div class="sec-head"><h2>${title}</h2></div><div class="lr-list">${list.map(card).join('')}</div></section>`;
+    return `<section class="lastrev"><div class="sec-head"><h2>${title}</h2></div><div class="lr-list">${list.map(card).join('')}</div>${list.length > 1 ? `<div class="lr-dots">${list.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}</section>`;
   }
   function section(title, list, withBar, small, carousel, wish) {
     if (!list.length) return '';
@@ -374,7 +374,7 @@
     const phoneHome = window.innerWidth <= 720;
     if (doneAll.length) {
       html += phoneHome
-        ? `<section><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div>${plistHtml(doneAll.slice(0, 6), 'done')}</section>`
+        ? `<section><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div>${plistHtml(doneAll.slice(0, 4), 'done')}</section>`
         : `<section class="wish"><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div><div class="pgrid">${doneAll.slice(0, 6).map((g) => pcard(g, 'note')).join('')}</div></section>`;
     }
     if (envies.length) html += phoneHome ? carSec('Mes envies', envies, 'none', envies.length) : section('Mes envies', envies, false, false, false, true);
@@ -878,6 +878,14 @@
         ${list ? `<div class="toplist" style="--rows:${Math.ceil(rest.length / 2)}">${list}</div>` : ''}`
       : `<p class="empty">Le top 10 ${esc(year)} n'est pas encore fait.</p>`}`;
   }
+
+  document.addEventListener('scroll', (e) => {
+    const l = e.target;
+    if (!l || !l.classList || !l.classList.contains('lr-list')) return;
+    const dots = l.parentElement.querySelectorAll('.lr-dots i');
+    const k = Math.round(l.scrollLeft / Math.max(1, l.clientWidth));
+    dots.forEach((d, i) => d.classList.toggle('on', i === k));
+  }, true);
 
   /* ---------- objectifs 2027 ---------- */
   function renderObjectifs() {

@@ -2450,3 +2450,16 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   .more-row{display:flex;justify-content:flex-end;margin-top:10px}
   .more-btn{font:inherit;font-size:.85rem;font-weight:700;color:var(--text);cursor:pointer;padding:7px 16px;border-radius:99px;background:rgba(120,165,255,.14);border:1px solid rgba(123,186,201,.7)}
 }
+
+/* v324 : téléphone, « Derniers avis » en carrousel (les 3 derniers) */
+.lr-dots{display:none}
+@media (max-width:720px){
+  .lr-t-pc{display:inline!important}
+  .lr-t-tel{display:none!important}
+  html body .lastrev .lr-list:not(#_){display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lastrev .lr-list::-webkit-scrollbar{display:none}
+  html body .lastrev .lr-list .lr-card:not(#_){display:flex!important;flex:0 0 100%!important;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;box-sizing:border-box}
+  .lr-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+  .lr-dots i{width:7px;height:7px;border-radius:99px;background:rgba(160,195,255,.35);transition:all .2s}
+  .lr-dots i.on{width:20px;background:#9db8ff}
+}
