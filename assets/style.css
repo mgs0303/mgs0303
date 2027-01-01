@@ -2565,3 +2565,8 @@ html.modal-lock .sheet{background:rgb(12,22,40)!important}
   html body .prow-done .pr-txt:not(#_),html body .prow-st .pr-txt:not(#_){justify-content:flex-start;align-self:flex-start;gap:7px;padding:0;margin-top:-2px}
   html body .prow-done .pr-title:not(#_),html body .prow-st .pr-title:not(#_){line-height:1.2}
 }
+
+/* v338 : téléphone, lignes de l'accueil : toutes identiques (le titre réserve toujours 2 lignes, donc infos et note à la même hauteur partout) */
+@media (max-width:720px){
+  html body .prow-done .pr-title:not(#_),html body .prow-st .pr-title:not(#_){min-height:calc(2 * 1.2em);display:-webkit-box}
+}
