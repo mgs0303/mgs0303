@@ -383,7 +383,7 @@
     let html = heroHtml();
     const nowList = of('Partie en cours').sort(byStartDesc);
     html += (window.innerWidth <= 720 && nowList.length)
-      ? `<section><div class="sec-head"><h2>Jeux du moment</h2><span class="count">${nowList.length}</span></div><div class="pduo">${nowList.map((g) => gcard(g, true)).join('')}</div></section>`
+      ? `<section class="wish"><div class="sec-head"><h2>Jeux du moment</h2><span class="count">${nowList.length}</span></div><div class="pduo">${nowList.map((g) => gcard(g, true)).join('')}</div></section>`
       : section('Jeux du moment', nowList, true, false, true);
     html += lastReview();
     const doneAll = of('Complété').sort(byEndDesc);
@@ -395,7 +395,7 @@
         ? `<section><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div>${plistHtml(doneAll.slice(0, 4), 'done')}</section>`
         : `<section class="wish"><div class="sec-head"><h2>Derniers complétés</h2><span class="count">${doneAll.length}</span><a class="see-all" href="#/avis" data-allavis>Voir tout ›</a></div><div class="pgrid">${doneAll.slice(0, 6).map((g) => pcard(g, 'note')).join('')}</div></section>`;
     }
-    if (envies.length) html += phoneHome ? `<section><div class="sec-head"><h2>Mes envies</h2><span class="count">${envies.length}</span></div><div class="pwall">${envies.map((g) => gcard(g, false)).join('')}</div></section>` : section('Mes envies', envies, false, false, false, true);
+    if (envies.length) html += phoneHome ? `<section class="wish"><div class="sec-head"><h2>Mes envies</h2><span class="count">${envies.length}</span></div><div class="pwall">${envies.map((g) => gcard(g, false)).join('')}</div></section>` : section('Mes envies', envies, false, false, false, true);
 
     const tabs = ['En attente de sortie', 'Accès Anticipé', 'Demo', 'Relancé', 'Pause'];
     if (of('Pas lancé').length) tabs.unshift('Pas lancé');
