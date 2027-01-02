@@ -1197,7 +1197,20 @@
       return;
     }
     const ob2 = e.target.closest('[data-ob2]');
-    if (ob2) { const it = ob2.closest('.ob2-item'); const on = !it.classList.contains('open'); document.querySelectorAll('.ob2-item.open').forEach((o) => { if (o !== it) { o.classList.remove('open'); const ob = o.querySelector('[data-ob2]'); if (ob) ob.setAttribute('aria-expanded', 'false'); } }); it.classList.toggle('open', on); ob2.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
+    if (ob2) {
+      const it = ob2.closest('.ob2-item'); const grid = it.parentElement; const wasOpen = it.classList.contains('open');
+      const y0 = it.getBoundingClientRect().top;
+      grid.querySelectorAll('.ob2-panel').forEach((pn) => pn.remove());
+      grid.querySelectorAll('.ob2-item.open').forEach((o) => { o.classList.remove('open'); const ob = o.querySelector('[data-ob2]'); if (ob) ob.setAttribute('aria-expanded', 'false'); });
+      if (!wasOpen) {
+        it.classList.add('open'); ob2.setAttribute('aria-expanded', 'true');
+        const top = it.offsetTop; let last = it; let n = it.nextElementSibling;
+        while (n && n.classList.contains('ob2-item') && n.offsetTop === top) { last = n; n = n.nextElementSibling; }
+        const pn = document.createElement('div'); pn.className = 'ob2-panel'; pn.innerHTML = it.querySelector('.ob2-drop-in').innerHTML; last.after(pn);
+      }
+      const dy = it.getBoundingClientRect().top - y0; if (dy) window.scrollBy(0, dy); // la carte cliquée reste sous le doigt
+      return;
+    }
     const osr = e.target.closest('[data-oseries]');
     if (osr) openSeriesName = osr.dataset.oseries;
     const ft = e.target.closest('[data-fold]');

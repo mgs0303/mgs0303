@@ -2641,20 +2641,11 @@ html body .ob2-item.can-open .ob2-card:not(#_){cursor:pointer}
 .ob2-drop-in>.ob2-note:first-child{padding-top:14px}
 @media (max-width:720px){.ob2-grid{grid-template-columns:1fr;gap:14px}.ob2-card{aspect-ratio:16/8.6}}
 @media (prefers-reduced-motion:reduce){.ob2 *{transition:none!important}}
-/* v348 (suite) : une carte dépliée prend toute la largeur (image à gauche, liste à droite) : plus de grand trou */
-.ob2-grid{grid-auto-flow:row dense}
-@media (min-width:721px){
-.ob2-item.open{grid-column:1/-1;flex-direction:row;align-items:stretch}
-html body .ob2-item.open .ob2-card:not(#_){flex:none;width:calc((100% - 40px) / 3);aspect-ratio:auto;min-height:190px;height:auto}
-.ob2-item.open .ob2-drop{flex:1;min-width:0;display:block}
-.ob2-item.open .ob2-drop-in{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 6px 10px 2px;animation:ob2in .35s ease}
-.ob2-item.open .ob2-list{display:grid;grid-template-columns:1fr 1fr;padding:10px 14px 4px}
-.ob2-item.open .ob2-note{padding:8px 18px 12px}
-}
-@keyframes ob2in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-/* v350 : dépli des objectifs plus doux : simple fondu, plus de glissement sur le côté */
+
+/* v352 : objectifs : la carte ne bouge plus quand on l'ouvre ; la liste des jeux s'ouvre dans un panneau sous sa rangée */
+.ob2-drop{display:none!important}
+.ob2-item.open{border-color:rgba(150,200,230,.65);box-shadow:0 0 0 1px rgba(150,200,230,.25)}
+.ob2-panel{grid-column:1/-1;border-radius:20px;background:rgba(120,165,255,.09);border:1px solid rgba(150,200,230,.4);animation:ob2in .25s ease}
+.ob2-panel .ob2-drop-in{overflow:visible}
+.ob2-panel .ob2-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;padding:16px}
 @keyframes ob2in{from{opacity:0}to{opacity:1}}
-.ob2-item.open .ob2-drop-in{animation:ob2in .3s ease}
-.ob2-item.open .ob2-card{animation:none}
-/* v351 : PC : le dépli/repli est immédiat (plus de liste qui reste visible sous l'image pendant la fermeture) */
-@media (min-width:721px){.ob2-drop{transition:none!important}}
