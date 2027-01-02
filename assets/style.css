@@ -2656,3 +2656,5 @@ html body .ob2-item.open .ob2-card:not(#_){flex:none;width:calc((100% - 40px) / 
 @keyframes ob2in{from{opacity:0}to{opacity:1}}
 .ob2-item.open .ob2-drop-in{animation:ob2in .3s ease}
 .ob2-item.open .ob2-card{animation:none}
+/* v351 : PC : le dépli/repli est immédiat (plus de liste qui reste visible sous l'image pendant la fermeture) */
+@media (min-width:721px){.ob2-drop{transition:none!important}}
