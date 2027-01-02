@@ -1197,7 +1197,7 @@
       return;
     }
     const ob2 = e.target.closest('[data-ob2]');
-    if (ob2) { const it = ob2.closest('.ob2-item'); const on = !it.classList.contains('open'); it.classList.toggle('open', on); ob2.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
+    if (ob2) { const it = ob2.closest('.ob2-item'); const on = !it.classList.contains('open'); document.querySelectorAll('.ob2-item.open').forEach((o) => { if (o !== it) { o.classList.remove('open'); const ob = o.querySelector('[data-ob2]'); if (ob) ob.setAttribute('aria-expanded', 'false'); } }); it.classList.toggle('open', on); ob2.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
     const osr = e.target.closest('[data-oseries]');
     if (osr) openSeriesName = osr.dataset.oseries;
     const ft = e.target.closest('[data-fold]');
