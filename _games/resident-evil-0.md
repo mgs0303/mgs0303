@@ -17,6 +17,6 @@ developer: Capcom
 completion: N/A
 platform: Steam PC
 mode: Solo
-banner: /assets/images/93bec76fceaad5876821957fab5bb30a.png
-cover: /assets/images/6b0e8204da2d4a5504adcdcb7875156f.png
+banner: /assets/images/93bec76fceaad5876821957fab5bb30a.webp
+cover: /assets/images/6b0e8204da2d4a5504adcdcb7875156f.webp
 ---
