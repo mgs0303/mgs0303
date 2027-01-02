@@ -924,45 +924,40 @@
   /* ---------- objectifs 2027 ---------- */
   function renderObjectifs() {
     const entry = (Array.isArray(objData) ? objData : []).find((x) => String(x.annee) === '2027') || {};
+    const yes = (v) => v === true || v === 'true' || v === 'oui';
     const isDone = (g) => g && g.status === 'Complété';
+    // licences : un objectif peut avoir des sous-jeux (« titres ») à cocher un par un
     const lic = toList(entry.licences).map((e) => (typeof e === 'string' ? { name: e } : e)).filter((e) => e && e.name).map((e) => {
-      const members = games.filter((g) => !g.hide_series && seriesOf(g) && norm(seriesOf(g)) === norm(e.name)).sort((a, b) => (a.release_year || 0) - (b.release_year || 0));
-      const done = members.filter(isDone).length;
-      return { name: e.name, image: e.image || '', comment: e.comment || '', members, done, all: members.length > 0 && done === members.length };
+      const titres = toList(e.titres).map((t) => (typeof t === 'string' ? { name: t } : t)).filter((t) => t && t.name).map((t) => ({ name: t.name, fait: yes(t.fait) }));
+      const all = titres.length ? titres.every((t) => t.fait) : false;
+      return { name: e.name, image: e.image || '', comment: e.comment || '', titres, ok: yes(e.fait) || all };
     });
     const jeux = toList(entry.jeux).map((e) => {
       const ref = typeof e === 'string' ? e : (e.game || e.title || '');
-      return { g: gameByRef(ref), ref, image: typeof e === 'object' ? (e.image || '') : '', comment: typeof e === 'object' ? (e.comment || '') : '' };
-    }).filter((r) => r.ref);
-    const total = lic.length + jeux.length;
-    const fait = lic.filter((l) => l.all).length + jeux.filter((r) => isDone(r.g)).length;
-    const note = (c) => (c ? `<p class="obj-comment">${esc(c)}</p>` : '');
-    // même carte que sur le reste du site : image qui remplit la carte, titre en haut, pastilles et note en bas
-    const wide = (tag, attrs, art, alt, i, ok, name, chips, right, bar, comment) => `<div class="obj-item${ok ? ' fait' : ''}">
-      <${tag} class="pcard obj-wide${art ? '' : ' noart'}"${attrs}>${art ? img(art, 'pc-img', alt) : ''}<span class="obj-rank">${i + 1}</span>
-        <span class="pc-body"><span class="pc-name">${esc(name)}</span>
-          <span class="pc-row"><span class="pc-tags">${chips.map((t) => `<span>${esc(t)}</span>`).join('')}</span>${right ? `<span class="pc-note">${esc(right)}</span>` : ''}</span>
-          ${bar}</span></${tag}>${note(comment)}</div>`;
-    const licHtml = lic.map((l, i) => {
-      const cg = l.members.find((g) => g.banner) || l.members.find((g) => g.cover);
-      const art = l.image || (cg && (cg.banner || cg.cover));
-      const pct = l.members.length ? Math.round((l.done / l.members.length) * 100) : 0;
-      const chips = [l.members.length ? `${l.done} / ${l.members.length} complété${l.done > 1 ? 's' : ''}` : 'Aucun jeu dans le site'];
-      const link = window.innerWidth > 720; // pas de page Séries sur téléphone
-      return wide(link ? 'a' : 'div', link ? ` href="#/series" data-oseries="${esc(l.name)}"` : '', art, l.name, i, l.all, l.name, chips, l.all ? '✓ Fait' : '', l.members.length ? `<span class="obj-bar"><i style="width:${pct}%"></i></span>` : '', l.comment);
-    }).join('');
-    const jeuHtml = jeux.map((r, i) => {
-      const g = r.g, art = r.image || (g && (g.banner || g.cover)), ok = isDone(g);
-      const chips = g ? toList(g.genre).slice(0, 2) : ['Pas encore dans le site'];
-      const right = ok ? (hasNote(g) ? `${noteText(g)} / 10` : '✓ Fait') : '';
-      return wide(g ? 'a' : 'div', g ? ` href="#/jeu/${encodeURIComponent(g.slug)}"` : '', art, g ? g.title : r.ref, i, ok, g ? g.title : r.ref, chips, right, '', r.comment);
-    }).join('');
-    app.innerHTML = `<section class="avis-panel obj-panel"><div class="sec-head"><h2>Objectifs 2027</h2>${total ? `<span class="count">${fait} / ${total}</span>` : ''}</div>
-      <p class="sub">Les licences et les jeux que je veux absolument faire en 2027 ✦</p>
-      ${total ? `<div class="obj-total"><i style="width:${Math.round((fait / total) * 100)}%"></i></div>` : ''}
-      ${total ? '' : '<p class="empty">Les objectifs 2027 arrivent bientôt.</p>'}
-      ${lic.length ? `<h3 class="obj-h">Licences à faire en priorité</h3><div class="pgrid obj-pgrid">${licHtml}</div>` : ''}
-      ${jeux.length ? `<h3 class="obj-h">Jeux à faire absolument</h3><div class="pgrid obj-pgrid">${jeuHtml}</div>` : ''}</section>`;
+      const g = gameByRef(ref);
+      return { name: g ? g.title : ref, image: (typeof e === 'object' && e.image) || (g && (g.banner || g.cover)) || '', comment: typeof e === 'object' ? (e.comment || '') : '', titres: [], ok: (typeof e === 'object' && yes(e.fait)) || isDone(g) };
+    }).filter((r) => r.name);
+    const items = [...lic, ...jeux];
+    // barre : chaque sous-jeu compte pour 1 ; un objectif sans sous-jeu compte pour 1
+    const leaf = (x) => (x.titres.length ? x.titres.length : 1);
+    const leafDone = (x) => (x.ok ? leaf(x) : (x.titres.length ? x.titres.filter((t) => t.fait).length : 0));
+    const total = items.reduce((a, x) => a + leaf(x), 0);
+    const fait = items.reduce((a, x) => a + leafDone(x), 0);
+    const pct = total ? Math.round((fait / total) * 100) : 0;
+    const chk = (on) => `<span class="ob2-chk${on ? ' on' : ''}" role="checkbox" aria-checked="${on ? 'true' : 'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;
+    const card = (x, k) => {
+      const more = x.titres.length;
+      const dots = x.titres.length ? `<span class="ob2-dots">${x.titres.map((t) => `<i${t.fait || x.ok ? ' class="on"' : ''}></i>`).join('')}</span>` : '';
+      const art = x.image ? img(x.image, 'ob2-img', x.name) : '';
+      const list = x.titres.length ? `<ul class="ob2-list">${x.titres.map((t) => `<li class="${t.fait || x.ok ? 'on' : ''}">${chk(t.fait || x.ok)}<span>${esc(t.name)}</span></li>`).join('')}</ul>` : '';
+      const inner = `${art}<span class="ob2-shade"></span>${chk(x.ok)}<span class="ob2-ttl"><b>${esc(x.name)}</b>${dots}</span>${more ? '<span class="ob2-chev" aria-hidden="true"></span>' : ''}`;
+      return `<div class="ob2-item${x.ok ? ' is-done' : ''}${more ? ' can-open' : ''}" style="--i:${k}">
+        ${more ? `<button type="button" class="ob2-card${x.image ? '' : ' noart'}" data-ob2 aria-expanded="false">${inner}</button>` : `<div class="ob2-card${x.image ? '' : ' noart'}">${inner}</div>`}
+        ${more ? `<div class="ob2-drop"><div class="ob2-drop-in">${list}</div></div>` : ''}</div>`;
+    };
+    app.innerHTML = `<section class="avis-panel obj-panel ob2"><div class="sec-head"><h2>Objectifs 2027</h2></div>
+      ${total ? `<div class="ob2-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>` : '<p class="empty">Les objectifs 2027 arrivent bientôt.</p>'}
+      ${items.length ? `<div class="ob2-grid">${items.map(card).join('')}</div>` : ''}</section>`;
   }
 
   /* ---------- statistiques ---------- */
@@ -1201,6 +1196,8 @@
       mb.textContent = open ? 'Voir moins' : 'Voir plus';
       return;
     }
+    const ob2 = e.target.closest('[data-ob2]');
+    if (ob2) { const it = ob2.closest('.ob2-item'); const on = !it.classList.contains('open'); it.classList.toggle('open', on); ob2.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
     const osr = e.target.closest('[data-oseries]');
     if (osr) openSeriesName = osr.dataset.oseries;
     const ft = e.target.closest('[data-fold]');

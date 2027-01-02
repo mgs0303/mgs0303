@@ -251,21 +251,32 @@ content:
         type: string
         required: true
       - name: licences
-        label: "Licences à faire absolument (la première = la plus prioritaire, glisse pour réordonner)"
+        label: "Licences / jeux à faire absolument (le premier = le plus prioritaire, glisse pour réordonner)"
         type: object
         list: true
         fields:
           - name: name
-            label: "Nom de la licence (écris-le EXACTEMENT comme dans « Série / Licence » de tes jeux)"
+            label: "Nom (ex : Bayonetta, Death Stranding, ICO…)"
             type: string
           - name: image
-            label: "Image de la licence (optionnel, affichée en bandeau sur la carte)"
+            label: "Image (affichée sur la carte)"
             type: image
-          - name: comment
-            label: Pourquoi (optionnel)
-            type: text
+          - name: fait
+            label: "Fait ✅ (à cocher s'il n'y a pas de liste de jeux ci-dessous)"
+            type: boolean
+          - name: titres
+            label: "Les jeux de la licence (optionnel : ajoute-en un par jeu, puis coche « Fait » sur chacun quand tu l'as fini)"
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: "Nom du jeu (ex : Bayonetta 2)"
+                type: string
+              - name: fait
+                label: "Fait ✅"
+                type: boolean
       - name: jeux
-        label: "Jeux à faire absolument (le premier = le plus prioritaire, glisse pour réordonner)"
+        label: "Jeux du site à faire absolument (optionnel, après les licences)"
         type: object
         list: true
         fields:
@@ -279,9 +290,9 @@ content:
           - name: image
             label: "Image du jeu (optionnel, sinon on garde sa jaquette)"
             type: image
-          - name: comment
-            label: Pourquoi (optionnel)
-            type: text
+          - name: fait
+            label: "Fait ✅ (sinon il se coche tout seul quand le jeu est Complété)"
+            type: boolean
 
   - name: profile
     label: Profil (bannière et photo)
