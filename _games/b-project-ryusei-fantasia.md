@@ -17,6 +17,6 @@ completion: N/A
 platform: Steam PC
 mode: Solo
 playtime: 16.1
-banner: /assets/images/B-PROJECT RYUSEI FANTASIA - 1.avif
+banner: /assets/images/B-PROJECT RYUSEI FANTASIA - 1.webp
 cover: /assets/images/B-PROJECT RYUSEI FANTASIA - 2.webp
 ---
